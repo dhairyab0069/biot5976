@@ -1,0 +1,515 @@
+disorder	symbol	evidence	source	rsid	n_brain_tissues	best_eqtl_p	ensembl_gene_id	locus_group	location	in_background	brain_max_tpm
+ADHD	ACTL11P	GWAS-flanking	van der Laan CM 2025	rs7613360			ENSG00000234667	pseudogene	3p21.31	False	0.04
+ADHD	AKAP6	GWAS-mapped	Pedersen EM 2023	rs4261436			ENSG00000151320	protein-coding gene	14q12	True	17.93
+ADHD	ANK2	rare/curated	Demontis, Duan et al. 2026 (exome)				ENSG00000145362	protein-coding gene	4q25-q26	True	96.75
+ADHD	ANO10	GWAS-mapped	Demontis D 2023	rs9877066			ENSG00000160746	protein-coding gene	3p22.1-p21.33	True	15.86
+ADHD	ANO8	rare/curated	Demontis, Duan et al. 2026 (exome)				ENSG00000074855	protein-coding gene	19p13.11	True	72.29
+ADHD	APELA	GWAS-flanking	Kweon K 2018	rs7684645			ENSG00000248329	protein-coding gene	4q32.3	False	0.0
+ADHD	ARHGAP39	GWAS-mapped	Demontis D 2023	rs4925811			ENSG00000147799	protein-coding gene	8q24.3	True	28.42
+ADHD	ARTN	GWAS-brain-eQTL		rs549845	2.0	4.56212e-08	ENSG00000117407	protein-coding gene	1p34.1	True	4.71
+ADHD	ASS1P10	GWAS-flanking	van der Laan CM 2025	rs7708883			ENSG00000215325	pseudogene	5q32	False	0.11
+ADHD	CADPS2	GWAS-flanking	Rovira P 2020	rs3958046			ENSG00000081803	protein-coding gene	7q31.32	True	186.5
+ADHD	CAPZBP1	GWAS-flanking	van der Laan CM 2025	rs2610676			ENSG00000231723	pseudogene	2q12.1	False	0.0
+ADHD	CCDC62	GWAS-brain-eQTL		rs1716177	1.0	4.52855e-05	ENSG00000130783	protein-coding gene	12q24.31	True	1.14
+ADHD	CDH8	GWAS-mapped	Demontis D 2023	rs1162202			ENSG00000150394	protein-coding gene	16q21	True	6.32
+ADHD	CDH8-AS1	GWAS-mapped	Demontis D 2023	rs1162202			ENSG00000260115	non-coding RNA	16q21	False	0.12
+ADHD	COL19A1	GWAS-brain-eQTL;GWAS-mapped	van der Laan CM 2025	rs2025284	1.0	1.77678e-06	ENSG00000082293	protein-coding gene	6q13	True	2.94
+ADHD	CTNNA2	GWAS-mapped	van der Laan CM 2025	rs1434074			ENSG00000066032	protein-coding gene	2p12	True	62.71
+ADHD	DCC	GWAS-mapped	van der Laan CM 2025	rs4462678			ENSG00000187323	protein-coding gene	18q21.2	True	2.75
+ADHD	DUSP6	GWAS-flanking	van der Laan CM 2025	rs770083			ENSG00000139318	protein-coding gene	12q21.33	True	25.87
+ADHD	EEF1A1P11	GWAS-flanking	LaBianca S 2023	rs2391769			ENSG00000228502	pseudogene	1p21.3	False	0.91
+ADHD	EMCN	GWAS-mapped	van der Laan CM 2025	rs2651569			ENSG00000164035	protein-coding gene	4q24	True	3.78
+ADHD	FEZF1	GWAS-flanking	Rovira P 2020	rs3958046			ENSG00000128610	protein-coding gene	7q31.32	True	4.5
+ADHD	FOXP1	GWAS-mapped	van der Laan CM 2025	rs17718444			ENSG00000114861	protein-coding gene	3p13	True	8.56
+ADHD	FOXP2	GWAS-mapped	Demontis D 2023	rs9969232			ENSG00000128573	protein-coding gene	7q31.1	False	0.99
+ADHD	GEMIN2P2	GWAS-flanking	Verma A 2024	rs554999570			ENSG00000235339	pseudogene	3p22.1	False	0.0
+ADHD	GMPPB	GWAS-brain-eQTL		rs7613360	10.0	4.62635e-11	ENSG00000173540	protein-coding gene	3p21.31	True	12.46
+ADHD	GPC6	GWAS-mapped	Lesch KP 2008	rs7995215			ENSG00000183098	protein-coding gene	13q31.3-q32.1	True	1.51
+ADHD	H3P40	GWAS-flanking	Kweon K 2018	rs11074258			ENSG00000258570	pseudogene	15q26.2	False	0.0
+ADHD	HMG20A	GWAS-flanking	van der Laan CM 2025	rs1022172			ENSG00000140382	protein-coding gene	15q24.3	True	23.98
+ADHD	HPR	GWAS-brain-eQTL		rs212178	6.0	1.02094e-08	ENSG00000261701	protein-coding gene	16q22.2	True	7.15
+ADHD	IGF1R	GWAS-mapped	van der Laan CM 2025	rs4966011			ENSG00000140443	protein-coding gene	15q26.3	True	18.64
+ADHD	IGSF11	GWAS-flanking	van der Laan CM 2025	rs73180997			ENSG00000144847	protein-coding gene	3q13.32	True	26.55
+ADHD	INKA1	GWAS-brain-eQTL		rs7613360	2.0	2.74772e-11	ENSG00000185614	protein-coding gene	3p21.31	True	8.67
+ADHD	IQCF2	GWAS-flanking	Demontis D 2023	rs2311059			ENSG00000184345	protein-coding gene	3p21.2	False	0.0
+ADHD	IQCF3	GWAS-flanking	Demontis D 2023	rs2311059			ENSG00000229972	protein-coding gene	3p21.2	False	0.14
+ADHD	KMT5A	GWAS-brain-eQTL		rs1716177	1.0	1.6548e-06	ENSG00000183955	protein-coding gene	12q24.31	True	22.36
+ADHD	LINC00926	GWAS-brain-eQTL		rs2703577	2.0	1.67725e-06	ENSG00000247982	non-coding RNA	15q21.3	False	2.57
+ADHD	LINC01288	GWAS-flanking	Wu Y 2020	rs74760947			ENSG00000254344	non-coding RNA	8p12	False	0.0
+ADHD	LINC01572	GWAS-mapped	Wu Y 2020	rs212178			ENSG00000261008	non-coding RNA	16q22.2	False	0.39
+ADHD	LINC01657	GWAS-flanking	Hawi Z 2018	rs6686722			ENSG00000224718	non-coding RNA	1q25.1	False	0.0
+ADHD	LINC01875	GWAS-flanking	van der Laan CM 2025	rs13405307			ENSG00000225942	non-coding RNA	2p25.3	False	0.0
+ADHD	LINC01965	GWAS-flanking	van der Laan CM 2025	rs2610676			ENSG00000256637	non-coding RNA	2q12.1	False	0.04
+ADHD	LINC02295	GWAS-flanking	Demontis D 2023	rs76284431			ENSG00000258511	non-coding RNA	14q32.2	False	0.0
+ADHD	LINC02497	GWAS-flanking	Wu Y 2020	rs28411770			ENSG00000251182	non-coding RNA	4p15.1	False	0.0
+ADHD	LINC02676	GWAS-flanking	van der Laan CM 2025	rs4749820			ENSG00000234752	non-coding RNA	10p14	False	0.0
+ADHD	LINC02758	GWAS-flanking	van der Laan CM 2025	rs11030391			ENSG00000248990	non-coding RNA	11p14.1	False	0.0
+ADHD	LINC02901	GWAS-flanking	Rovira P 2020	rs183882582			ENSG00000203711	non-coding RNA	6q25.3	False	0.43
+ADHD	LINGO1	GWAS-brain-eQTL;GWAS-flanking	van der Laan CM 2025	rs1022172	2.0	5.56866e-08	ENSG00000169783	protein-coding gene	15q24.3	True	92.48
+ADHD	LSAMP	GWAS-flanking	van der Laan CM 2025	rs73180997			ENSG00000185565	protein-coding gene	3q13.31	True	55.14
+ADHD	LSM6	GWAS-brain-eQTL;GWAS-mapped	Demontis D 2023	rs6537401	5.0	8.99092e-12	ENSG00000164167	protein-coding gene	4q31.22	True	9.19
+ADHD	MAP1A	rare/curated	Demontis, Duan et al. 2026 (exome)				ENSG00000166963	protein-coding gene	15q15.3	True	226.11
+ADHD	MCTP2	GWAS-flanking	Kweon K 2018	rs11074258			ENSG00000140563	protein-coding gene	15q26.2	False	0.73
+ADHD	METTL15	GWAS-flanking	van der Laan CM 2025	rs11030391			ENSG00000169519	protein-coding gene	11p14.1	True	5.22
+ADHD	MIR3976HG	GWAS-mapped	van der Laan CM 2025	rs76857496			ENSG00000261738	non-coding RNA	18p11.31	False	1.14
+ADHD	MIR9-2HG	GWAS-mapped	van der Laan CM 2025	rs4916723			ENSG00000245526	non-coding RNA	5q14.3	False	18.06
+ADHD	MOBP	GWAS-mapped	Lesch KP 2008	rs864643			ENSG00000168314	protein-coding gene	3p22.1	True	1389.8
+ADHD	MPHOSPH9	GWAS-mapped	van der Laan CM 2025	rs1716177			ENSG00000051825	protein-coding gene	12q24.31	True	10.67
+ADHD	MST1R	GWAS-brain-eQTL;GWAS-flanking	van der Laan CM 2025	rs7613360	5.0	1.85053e-10	ENSG00000164078	protein-coding gene	3p21.31	True	1.59
+ADHD	MTCO1P57	GWAS-flanking	Demontis D 2023	rs73145587			ENSG00000232975	pseudogene	7q11.22	False	0.0
+ADHD	MTND4P3	GWAS-flanking	Demontis D 2023	rs73145587			ENSG00000225959	pseudogene	7q11.22	False	0.0
+ADHD	NAMPTP2	GWAS-flanking	van der Laan CM 2025	rs7708883			ENSG00000249229	pseudogene	5q31.3	False	0.0
+ADHD	NFIB-AS1	GWAS-mapped	van der Laan CM 2025	rs10810147			ENSG00000225472	non-coding RNA	9p22.3	False	6.23
+ADHD	NIHCOLE	GWAS-flanking	van der Laan CM 2025	rs30266			ENSG00000251026	non-coding RNA	5q21.2	False	0.0
+ADHD	NUCLEOLIN	GWAS-mapped	Yang L 2013	rs16828074			ENSG00000115053	protein-coding gene	2q37.1	True	217.24
+ADHD	OBI1-AS1	GWAS-mapped	van der Laan CM 2025	rs12877838			ENSG00000234377	non-coding RNA	13q22.3-q31.1	False	3.13
+ADHD	PCDH17	GWAS-flanking	van der Laan CM 2025	rs7998894			ENSG00000118946	protein-coding gene	13q21.1	True	12.67
+ADHD	PCDH7	GWAS-flanking	Wu Y 2020	rs28411770			ENSG00000169851	protein-coding gene	4p15.1	True	11.29
+ADHD	PITPNM2	GWAS-brain-eQTL		rs1716177	2.0	1.16007e-06	ENSG00000090975	protein-coding gene	12q24.31	True	33.48
+ADHD	POC1B	GWAS-flanking	van der Laan CM 2025	rs770083			ENSG00000139323	protein-coding gene	12q21.33	True	18.12
+ADHD	PTPRF	GWAS-mapped	van der Laan CM 2025	rs549845			ENSG00000142949	protein-coding gene	1p34.2	True	32.34
+ADHD	PTPRN2	GWAS-mapped	Pedersen EM 2023	rs13236619			ENSG00000155093	protein-coding gene	7q36.3	True	91.6
+ADHD	RBM6	GWAS-brain-eQTL		rs7613360	12.0	7.10326e-24	ENSG00000004534	protein-coding gene	3p21.31	True	122.07
+ADHD	RECQL4	GWAS-brain-eQTL		rs4925811	2.0	8.7584e-09	ENSG00000160957	protein-coding gene	8q24.3	True	26.93
+ADHD	RMI1	GWAS-flanking	Pedersen EM 2023	rs12346733			ENSG00000178966	protein-coding gene	9q21.32	True	11.04
+ADHD	RN7SL714P	GWAS-flanking	Demontis D 2023	rs76284431			ENSG00000241757	pseudogene	14q32.2	False	0.0
+ADHD	RN7SL831P	GWAS-flanking	LaBianca S 2023	rs2391769			ENSG00000241992	pseudogene	1p21.3	False	0.0
+ADHD	RNA5SP299	GWAS-flanking	van der Laan CM 2025	rs4749820			ENSG00000212505	pseudogene	10p14	False	0.0
+ADHD	RNA5SP30	GWAS-flanking	van der Laan CM 2025	rs7998894			ENSG00000202422	pseudogene	13q21.1	False	0.0
+ADHD	RNF123	GWAS-brain-eQTL		rs7613360	7.0	1.23882e-12	ENSG00000164068	protein-coding gene	3p21.31	True	35.67
+ADHD	RNU4-69P	GWAS-flanking	Martin J 2017	rs200508662			ENSG00000222609	pseudogene	5q23.1	False	0.0
+ADHD	RNU6-289P	GWAS-flanking	van der Laan CM 2025	rs3934797			ENSG00000200963	pseudogene	4q25	False	0.0
+ADHD	RNU6-334P	GWAS-flanking	van der Laan CM 2025	rs30266			ENSG00000252881	pseudogene	5q21.2	False	0.0
+ADHD	RPL10AP3	GWAS-flanking	Wu Y 2020	rs74760947			ENSG00000215264	pseudogene	8p12	False	0.0
+ADHD	RPL23AP44	GWAS-flanking	Martin J 2017	rs200508662			ENSG00000244088	pseudogene	5q23.1	False	0.0
+ADHD	RPL36AP23	GWAS-flanking	van der Laan CM 2025	rs3934797			ENSG00000241722	pseudogene	4q25	False	0.0
+ADHD	RSPH3	GWAS-flanking	Rovira P 2020	rs183882582			ENSG00000130363	protein-coding gene	6q25.3	True	4.27
+ADHD	RUNX1T1	GWAS-flanking	van der Laan CM 2025	rs13282281			ENSG00000079102	protein-coding gene	8q21.3	True	37.22
+ADHD	SEMA6D	GWAS-mapped	van der Laan CM 2025	rs1435746			ENSG00000137872	protein-coding gene	15q21.1	True	10.2
+ADHD	SGO1-AS1	GWAS-mapped	van der Laan CM 2025	rs17809565			ENSG00000231304	non-coding RNA	3p24.3	False	0.06
+ADHD	SLC28A3	GWAS-flanking	Pedersen EM 2023	rs12346733			ENSG00000197506	protein-coding gene	9q21.32-q21.33	False	0.1
+ADHD	SMIM31	GWAS-flanking	Kweon K 2018	rs7684645			ENSG00000248771	protein-coding gene	4q32.3	False	0.0
+ADHD	SORCS3	GWAS-mapped	Demontis D 2018	rs11591402			ENSG00000156395	protein-coding gene	10q25.1	True	8.83
+ADHD	SPAG16	GWAS-mapped	Wu Y 2020	rs9677504			ENSG00000144451	protein-coding gene	2q34	True	11.29
+ADHD	STK32C	GWAS-mapped	van der Laan CM 2025	rs7100410			ENSG00000165752	protein-coding gene	10q26.3	True	35.59
+ADHD	TCF12	GWAS-mapped	van der Laan CM 2025	rs2703577			ENSG00000140262	protein-coding gene	15q21.3	True	17.99
+ADHD	TEX41	GWAS-mapped	van der Laan CM 2025	rs1438898			ENSG00000226674	non-coding RNA	2q22.3	False	0.03
+ADHD	TMEM161B-DT	GWAS-brain-eQTL		rs4916723	7.0	2.49957e-08	ENSG00000247828	non-coding RNA	5q14.3	False	22.17
+ADHD	TMEM18	GWAS-flanking	van der Laan CM 2025	rs13405307			ENSG00000151353	protein-coding gene	2p25.3	True	15.22
+ADHD	TNR	GWAS-flanking	Hawi Z 2018	rs6686722			ENSG00000116147	protein-coding gene	1q25.1	True	34.22
+ADHD	TRAK1	GWAS-flanking	Verma A 2024	rs554999570			ENSG00000182606	protein-coding gene	3p22.1	True	36.78
+ADHD	VGLL3	GWAS-mapped	Demontis D 2023	rs114142727			ENSG00000206538	protein-coding gene	3p12.1	False	0.7
+ADHD	XRN2	GWAS-flanking	van der Laan CM 2025	rs6082363			ENSG00000088930	protein-coding gene	20p11.22	True	41.12
+ADHD	YAE1-DT	GWAS-mapped	Kweon K 2018	rs12538843			ENSG00000227172	non-coding RNA	7p14.1	False	0.11
+ADHD	ZBTB35	GWAS-mapped	van der Laan CM 2025	rs13176429			ENSG00000172262	protein-coding gene	5p12	True	20.07
+ADHD	ZFTRAF1	GWAS-brain-eQTL		rs4925811	1.0	7.15834e-05	ENSG00000187954	protein-coding gene	8q24.3	True	57.46
+ADHD	ZNF251	GWAS-brain-eQTL		rs4925811	1.0	5.63677e-06	ENSG00000198169	protein-coding gene	8q24.3	True	65.9
+ADHD	ZNF34	GWAS-brain-eQTL		rs4925811	1.0	7.12286e-05	ENSG00000196378	protein-coding gene	8q24.3	True	36.81
+ADHD	ZNF521	GWAS-mapped	van der Laan CM 2025	rs9959583			ENSG00000198795	protein-coding gene	18q11.2	True	104.85
+ADHD	ZNF877P	GWAS-flanking	van der Laan CM 2025	rs6082363			ENSG00000226875	pseudogene	20p11.23	False	0.0
+Autism	ABCE1	rare/curated	SFARI Gene score 1				ENSG00000164163	protein-coding gene	4q31.21	True	28.98
+Autism	ACTB	rare/curated	SFARI Gene score 1				ENSG00000075624	protein-coding gene	7p22.1	True	2143.56
+Autism	ADNP	rare/curated	SFARI Gene score 1				ENSG00000101126	protein-coding gene	20q13.13	True	45.61
+Autism	ADSL	rare/curated	SFARI Gene score 1				ENSG00000239900	protein-coding gene	22q13.1	True	11.77
+Autism	AFF2	rare/curated	SFARI Gene score 1				ENSG00000155966	protein-coding gene	Xq28	True	10.46
+Autism	AHDC1	rare/curated	SFARI Gene score 1				ENSG00000126705	protein-coding gene	1p36.11-p35.3	True	61.47
+Autism	ALDH5A1	rare/curated	SFARI Gene score 1				ENSG00000112294	protein-coding gene	6p22.3	True	46.73
+Autism	ANK2	rare/curated	SFARI Gene score 1				ENSG00000145362	protein-coding gene	4q25-q26	True	96.75
+Autism	ANK3	rare/curated	SFARI Gene score 1				ENSG00000151150	protein-coding gene	10q21.2	True	58.62
+Autism	ANKRD11	rare/curated	SFARI Gene score 1				ENSG00000167522	protein-coding gene	16q24.3	True	25.49
+Autism	ANP32A	rare/curated	SFARI Gene score 1				ENSG00000140350	protein-coding gene	15q23	True	75.86
+Autism	AP2S1	rare/curated	SFARI Gene score 1				ENSG00000042753	protein-coding gene	19q13.32	True	137.64
+Autism	ARF3	rare/curated	SFARI Gene score 1				ENSG00000134287	protein-coding gene	12q13.12	True	267.87
+Autism	ARHGEF9	rare/curated	SFARI Gene score 1				ENSG00000131089	protein-coding gene	Xq11.1	True	36.36
+Autism	ARID1B	rare/curated	SFARI Gene score 1				ENSG00000049618	protein-coding gene	6q25.3	True	12.91
+Autism	ARX	rare/curated	SFARI Gene score 1				ENSG00000004848	protein-coding gene	Xp21.3	True	11.7
+Autism	ASH1L	rare/curated	SFARI Gene score 1				ENSG00000116539	protein-coding gene	1q22	True	39.23
+Autism	ASTN1	rare/curated	SFARI Gene score 1				ENSG00000152092	protein-coding gene	1q25.2	True	33.1
+Autism	ASXL3	rare/curated	SFARI Gene score 1				ENSG00000141431	protein-coding gene	18q12.1	True	2.05
+Autism	ATRX	rare/curated	SFARI Gene score 1				ENSG00000085224	protein-coding gene	Xq21.1	True	21.7
+Autism	AUTS2	rare/curated	SFARI Gene score 1				ENSG00000158321	protein-coding gene	7q11.22	True	13.71
+Autism	BAZ2B	rare/curated	SFARI Gene score 1				ENSG00000123636	protein-coding gene	2q24.2	True	13.84
+Autism	BCKDK	rare/curated	SFARI Gene score 1				ENSG00000103507	protein-coding gene	16p11.2	True	38.32
+Autism	BCL11A	rare/curated	SFARI Gene score 1				ENSG00000119866	protein-coding gene	2p16.1	True	10.82
+Autism	BRAF	rare/curated	SFARI Gene score 1				ENSG00000157764	protein-coding gene	7q34	True	27.58
+Autism	BRSK2	rare/curated	SFARI Gene score 1				ENSG00000174672	protein-coding gene	11p15.5	True	135.48
+Autism	CACNA1A	rare/curated	SFARI Gene score 1				ENSG00000141837	protein-coding gene	19p13.13	True	304.84
+Autism	CACNA1C	rare/curated	SFARI Gene score 1				ENSG00000151067	protein-coding gene	12p13.33	True	7.97
+Autism	CACNA1E	rare/curated	SFARI Gene score 1				ENSG00000198216	protein-coding gene	1q25.3	True	20.32
+Autism	CACNA2D3	rare/curated	SFARI Gene score 1				ENSG00000157445	protein-coding gene	3p21.1-p14.3	True	22.53
+Autism	CAMK2A	rare/curated	SFARI Gene score 1				ENSG00000070808	protein-coding gene	5q32	True	625.72
+Autism	CAMTA2	rare/curated	SFARI Gene score 1				ENSG00000108509	protein-coding gene	17p13.2	True	157.35
+Autism	CAPRIN1	rare/curated	SFARI Gene score 1				ENSG00000135387	protein-coding gene	11p13	True	53.92
+Autism	CASK	rare/curated	SFARI Gene score 1				ENSG00000147044	protein-coding gene	Xp11.4	True	12.19
+Autism	CASZ1	rare/curated	SFARI Gene score 1				ENSG00000130940	protein-coding gene	1p36.22	False	0.56
+Autism	CDKL5	rare/curated	SFARI Gene score 1				ENSG00000008086	protein-coding gene	Xp22.13	True	11.89
+Autism	CELF4	rare/curated	SFARI Gene score 1				ENSG00000101489	protein-coding gene	18q12.2	True	96.57
+Autism	CHAMP1	rare/curated	SFARI Gene score 1				ENSG00000198824	protein-coding gene	13q34	True	19.94
+Autism	CHD2	rare/curated	SFARI Gene score 1				ENSG00000173575	protein-coding gene	15q26.1	True	35.58
+Autism	CHD3	rare/curated	SFARI Gene score 1				ENSG00000170004	protein-coding gene	17p13.1	True	64.78
+Autism	CHD7	rare/curated	SFARI Gene score 1				ENSG00000171316	protein-coding gene	8q12.2	True	51.66
+Autism	CHD8	rare/curated	SFARI Gene score 1				ENSG00000100888	protein-coding gene	14q11.2	True	39.44
+Autism	CIC	rare/curated	SFARI Gene score 1				ENSG00000079432	protein-coding gene	19q13.2	True	123.85
+Autism	CNOT3	rare/curated	SFARI Gene score 1				ENSG00000088038	protein-coding gene	19q13.42	True	46.53
+Autism	CORO1A	rare/curated	SFARI Gene score 1				ENSG00000102879	protein-coding gene	16p11.2	True	48.73
+Autism	CPSF7	rare/curated	SFARI Gene score 1				ENSG00000149532	protein-coding gene	11q12.2	True	84.86
+Autism	CREBBP	rare/curated	SFARI Gene score 1				ENSG00000005339	protein-coding gene	16p13.3	True	44.95
+Autism	CSDE1	rare/curated	SFARI Gene score 1				ENSG00000009307	protein-coding gene	1p13.2	True	190.18
+Autism	CSNK2A1	rare/curated	SFARI Gene score 1				ENSG00000101266	protein-coding gene	20p13	True	39.66
+Autism	CTCF	rare/curated	SFARI Gene score 1				ENSG00000102974	protein-coding gene	16q22.1	True	51.44
+Autism	CTNNB1	rare/curated	SFARI Gene score 1				ENSG00000168036	protein-coding gene	3p22.1	True	201.26
+Autism	CUL3	rare/curated	SFARI Gene score 1				ENSG00000036257	protein-coding gene	2q36.2	True	22.88
+Autism	DDX3X	rare/curated	SFARI Gene score 1				ENSG00000215301	protein-coding gene	Xp11.4	True	74.65
+Autism	DEAF1	rare/curated	SFARI Gene score 1				ENSG00000177030	protein-coding gene	11p15.5	True	98.29
+Autism	DHCR7	rare/curated	SFARI Gene score 1				ENSG00000172893	protein-coding gene	11q13.4	True	43.94
+Autism	DIP2A	rare/curated	SFARI Gene score 1				ENSG00000160305	protein-coding gene	21q22.3	True	32.03
+Autism	DLG4	rare/curated	SFARI Gene score 1				ENSG00000132535	protein-coding gene	17p13.1	True	240.8
+Autism	DMPK	rare/curated	SFARI Gene score 1				ENSG00000104936	protein-coding gene	19q13.32	True	79.51
+Autism	DNMT3A	rare/curated	SFARI Gene score 1				ENSG00000119772	protein-coding gene	2p23.3	True	20.9
+Autism	DPYSL2	rare/curated	SFARI Gene score 1				ENSG00000092964	protein-coding gene	8p21.2	True	239.91
+Autism	DSCAM	rare/curated	SFARI Gene score 1				ENSG00000171587	protein-coding gene	21q22.2	True	7.32
+Autism	DYNC1H1	rare/curated	SFARI Gene score 1				ENSG00000197102	protein-coding gene	14q32.31	True	139.97
+Autism	DYRK1A	rare/curated	SFARI Gene score 1				ENSG00000157540	protein-coding gene	21q22.13	True	28.43
+Autism	EBF3	rare/curated	SFARI Gene score 1				ENSG00000108001	protein-coding gene	10q26.3	True	2.15
+Autism	EHMT1	rare/curated	SFARI Gene score 1				ENSG00000181090	protein-coding gene	9q34.3	True	10.26
+Autism	EIF3G	rare/curated	SFARI Gene score 1				ENSG00000130811	protein-coding gene	19p13.2	True	128.87
+Autism	ELAVL3	rare/curated	SFARI Gene score 1				ENSG00000196361	protein-coding gene	19p13.2	True	285.77
+Autism	EP300	rare/curated	SFARI Gene score 1				ENSG00000100393	protein-coding gene	22q13.2	True	47.79
+Autism	FMR1	rare/curated	SFARI Gene score 1				ENSG00000102081	protein-coding gene	Xq27.3	True	39.44
+Autism	FOXG1	rare/curated	SFARI Gene score 1				ENSG00000176165	protein-coding gene	14q12	True	29.2
+Autism	FOXP1	rare/curated	SFARI Gene score 1				ENSG00000114861	protein-coding gene	3p13	True	8.56
+Autism	FOXP2	rare/curated	SFARI Gene score 1				ENSG00000128573	protein-coding gene	7q31.1	False	0.99
+Autism	GABRB2	rare/curated	SFARI Gene score 1				ENSG00000145864	protein-coding gene	5q34	True	74.29
+Autism	GABRB3	rare/curated	SFARI Gene score 1				ENSG00000166206	protein-coding gene	15q12	True	21.47
+Autism	GEMIN2P2	GWAS-flanking	Verma A 2024	rs554999570			ENSG00000235339	pseudogene	3p22.1	False	0.0
+Autism	GFAP	rare/curated	SFARI Gene score 1				ENSG00000131095	protein-coding gene	17q21.31	True	9333.82
+Autism	GIGYF1	rare/curated	SFARI Gene score 1				ENSG00000146830	protein-coding gene	7q22.1	True	120.45
+Autism	GIGYF2	rare/curated	SFARI Gene score 1				ENSG00000204120	protein-coding gene	2q37.1	True	19.67
+Autism	GNAI1	rare/curated	SFARI Gene score 1				ENSG00000127955	protein-coding gene	7q21.11	True	91.33
+Autism	GRIA2	rare/curated	SFARI Gene score 1				ENSG00000120251	protein-coding gene	4q32.1	True	74.37
+Autism	GRIN1	rare/curated	SFARI Gene score 1				ENSG00000176884	protein-coding gene	9q34.3	True	222.85
+Autism	GRIN2A	rare/curated	SFARI Gene score 1				ENSG00000183454	protein-coding gene	16p13.2	True	16.96
+Autism	GRIN2B	rare/curated	SFARI Gene score 1				ENSG00000273079	protein-coding gene	12p13.1	True	6.87
+Autism	HDLBP	rare/curated	SFARI Gene score 1				ENSG00000115677	protein-coding gene	2q37.3	True	64.98
+Autism	HECTD4	rare/curated	SFARI Gene score 1				ENSG00000173064	protein-coding gene	12q24.13	True	81.69
+Autism	HIVEP2	rare/curated	SFARI Gene score 1				ENSG00000010818	protein-coding gene	6q24.2	True	38.03
+Autism	HNRNPH2	rare/curated	SFARI Gene score 1				ENSG00000126945	protein-coding gene	Xq22.1	True	148.21
+Autism	HNRNPU	rare/curated	SFARI Gene score 1				ENSG00000153187	protein-coding gene	1q44	True	129.26
+Autism	HRAS	rare/curated	SFARI Gene score 1				ENSG00000174775	protein-coding gene	11p15.5	True	77.62
+Autism	IQSEC2	rare/curated	SFARI Gene score 1				ENSG00000124313	protein-coding gene	Xp11.22	True	37.88
+Autism	IRF2BPL	rare/curated	SFARI Gene score 1				ENSG00000119669	protein-coding gene	14q24.3	True	52.32
+Autism	KANSL1	rare/curated	SFARI Gene score 1				ENSG00000120071	protein-coding gene	17q21.31	True	30.38
+Autism	KATNAL2	rare/curated	SFARI Gene score 1				ENSG00000167216	protein-coding gene	18q21.1	True	4.84
+Autism	KCNB1	rare/curated	SFARI Gene score 1				ENSG00000158445	protein-coding gene	20q13.13	True	21.0
+Autism	KCNQ2	rare/curated	SFARI Gene score 1				ENSG00000075043	protein-coding gene	20q13.33	True	165.96
+Autism	KCNQ3	rare/curated	SFARI Gene score 1				ENSG00000184156	protein-coding gene	8q24.22	True	22.58
+Autism	KDM2B	rare/curated	SFARI Gene score 1				ENSG00000089094	protein-coding gene	12q24.31	True	24.02
+Autism	KDM3B	rare/curated	SFARI Gene score 1				ENSG00000120733	protein-coding gene	5q31.2	True	42.59
+Autism	KDM5B	rare/curated	SFARI Gene score 1				ENSG00000117139	protein-coding gene	1q32.1	True	13.75
+Autism	KDM5C	rare/curated	SFARI Gene score 1				ENSG00000126012	protein-coding gene	Xp11.22	True	64.08
+Autism	KDM6B	rare/curated	SFARI Gene score 1				ENSG00000132510	protein-coding gene	17p13.1	True	41.28
+Autism	KIAA0232	rare/curated	SFARI Gene score 1				ENSG00000170871	protein-coding gene	4p16.1	True	35.54
+Autism	KLHL20	rare/curated	SFARI Gene score 1				ENSG00000076321	protein-coding gene	1q25.1	True	11.86
+Autism	KMT2A	rare/curated	SFARI Gene score 1				ENSG00000118058	protein-coding gene	11q23.3	True	34.84
+Autism	KMT2C	rare/curated	SFARI Gene score 1				ENSG00000055609	protein-coding gene	7q36.1	True	26.67
+Autism	KMT2E	GWAS-mapped;rare/curated	Grove J 2019; SFARI Gene score 1	rs111931861			ENSG00000005483	protein-coding gene	7q22.3	True	56.21
+Autism	KMT5B	rare/curated	SFARI Gene score 1				ENSG00000110066	protein-coding gene	11q13.2	True	32.69
+Autism	LDB1	rare/curated	SFARI Gene score 1				ENSG00000198728	protein-coding gene	10q24.32	True	62.19
+Autism	LINC02613	GWAS-mapped	Liu TY 2025	rs117370501			ENSG00000231367	non-coding RNA	2p22.1	False	0.45
+Autism	LPO	GWAS-mapped	LaBianca S 2023	rs8178395			ENSG00000167419	protein-coding gene	17q22	False	0.52
+Autism	LRRC4C	rare/curated	SFARI Gene score 1				ENSG00000148948	protein-coding gene	11p12	True	12.79
+Autism	LZTR1	rare/curated	SFARI Gene score 1				ENSG00000099949	protein-coding gene	22q11.21	True	60.65
+Autism	MACROD2	GWAS-mapped	Wu Y 2020	rs71190156			ENSG00000172264	protein-coding gene	20p12.1	True	5.6
+Autism	MAGEC3	rare/curated	SFARI Gene score 1				ENSG00000165509	protein-coding gene	Xq27.2	True	3.05
+Autism	MAGEL2	rare/curated	SFARI Gene score 1				ENSG00000254585	protein-coding gene	15q11.2	True	16.6
+Autism	MAP1A	rare/curated	SFARI Gene score 1				ENSG00000166963	protein-coding gene	15q15.3	True	226.11
+Autism	MBD5	rare/curated	SFARI Gene score 1				ENSG00000204406	protein-coding gene	2q23.1	True	4.03
+Autism	MBOAT7	rare/curated	SFARI Gene score 1				ENSG00000125505	protein-coding gene	19q13.42	True	75.14
+Autism	MECP2	rare/curated	SFARI Gene score 1				ENSG00000169057	protein-coding gene	Xq28	True	38.8
+Autism	MED13	rare/curated	SFARI Gene score 1				ENSG00000108510	protein-coding gene	17q23.2	True	15.34
+Autism	MED13L	rare/curated	SFARI Gene score 1				ENSG00000123066	protein-coding gene	12q24.21	True	33.06
+Autism	MEF2C	rare/curated	SFARI Gene score 1				ENSG00000081189	protein-coding gene	5q14.3	True	61.01
+Autism	MEIS2	rare/curated	SFARI Gene score 1				ENSG00000134138	protein-coding gene	15q14	True	31.47
+Autism	MKX	rare/curated	SFARI Gene score 1				ENSG00000150051	protein-coding gene	10p12.1	True	3.85
+Autism	MSL3	rare/curated	SFARI Gene score 1				ENSG00000005302	protein-coding gene	Xp22.2	True	15.85
+Autism	MSNP1	GWAS-flanking	Wang K 2009	rs4307059			ENSG00000251593	pseudogene	5p14.1	False	0.06
+Autism	MTOR	rare/curated	SFARI Gene score 1				ENSG00000198793	protein-coding gene	1p36.22	True	27.08
+Autism	MYCBP2	rare/curated	SFARI Gene score 1				ENSG00000005810	protein-coding gene	13q22.3	True	34.51
+Autism	MYT1L	rare/curated	SFARI Gene score 1				ENSG00000186487	protein-coding gene	2p25.3	True	32.57
+Autism	NAA15	rare/curated	SFARI Gene score 1				ENSG00000164134	protein-coding gene	4q31.1	True	9.69
+Autism	NACC1	rare/curated	SFARI Gene score 1				ENSG00000160877	protein-coding gene	19p13.13	True	41.58
+Autism	NBEA	rare/curated	SFARI Gene score 1				ENSG00000172915	protein-coding gene	13q13.3	True	32.88
+Autism	NCKAP1	rare/curated	SFARI Gene score 1				ENSG00000061676	protein-coding gene	2q32.1	True	30.7
+Autism	NCOA1	rare/curated	SFARI Gene score 1				ENSG00000084676	protein-coding gene	2p23.3	True	43.98
+Autism	NEXMIF	rare/curated	SFARI Gene score 1				ENSG00000050030	protein-coding gene	Xq13.3	True	4.17
+Autism	NF1	rare/curated	SFARI Gene score 1				ENSG00000196712	protein-coding gene	17q11.2	True	17.06
+Autism	NIPBL	rare/curated	SFARI Gene score 1				ENSG00000164190	protein-coding gene	5p13.2	True	18.16
+Autism	NLGN2	rare/curated	SFARI Gene score 1				ENSG00000169992	protein-coding gene	17p13.1	True	157.2
+Autism	NLGN3	rare/curated	SFARI Gene score 1				ENSG00000196338	protein-coding gene	Xq13.1	True	39.52
+Autism	NLGN4X	rare/curated	SFARI Gene score 1				ENSG00000146938	protein-coding gene	Xp22.32-p22.31	True	13.05
+Autism	NR3C2	rare/curated	SFARI Gene score 1				ENSG00000151623	protein-coding gene	4q31.23	True	11.97
+Autism	NR4A2	rare/curated	SFARI Gene score 1				ENSG00000153234	protein-coding gene	2q24.1	True	32.98
+Autism	NRXN1	rare/curated	SFARI Gene score 1				ENSG00000179915	protein-coding gene	2p16.3	True	24.73
+Autism	NRXN2	rare/curated	SFARI Gene score 1				ENSG00000110076	protein-coding gene	11q13.1	True	255.33
+Autism	NRXN3	rare/curated	SFARI Gene score 1				ENSG00000021645	protein-coding gene	14q24.3-q31.1	True	80.24
+Autism	NSD1	rare/curated	SFARI Gene score 1				ENSG00000165671	protein-coding gene	5q35.3	True	25.57
+Autism	NUP155	rare/curated	SFARI Gene score 1				ENSG00000113569	protein-coding gene	5p13.2	True	8.08
+Autism	OR12D2	GWAS-mapped	Almandil NB 2022	rs2073149			ENSG00000280236	protein-coding gene	6p22.1	False	0.04
+Autism	OR5V1	GWAS-mapped	Almandil NB 2022	rs2073149			ENSG00000243729	protein-coding gene	6p22.1	False	0.0
+Autism	PACS1	rare/curated	SFARI Gene score 1				ENSG00000175115	protein-coding gene	11q13.1-q13.2	True	62.07
+Autism	PAH	rare/curated	SFARI Gene score 1				ENSG00000171759	protein-coding gene	12q23.2	True	2.48
+Autism	PAX5	rare/curated	SFARI Gene score 1				ENSG00000196092	protein-coding gene	9p13.2	False	0.34
+Autism	PCCB	rare/curated	SFARI Gene score 1				ENSG00000114054	protein-coding gene	3q22.3	True	13.53
+Autism	PCDH19	rare/curated	SFARI Gene score 1				ENSG00000165194	protein-coding gene	Xq22.1	True	5.92
+Autism	PHF12	rare/curated	SFARI Gene score 1				ENSG00000109118	protein-coding gene	17q11.2	True	19.66
+Autism	PHF2	rare/curated	SFARI Gene score 1				ENSG00000197724	protein-coding gene	9q22.31	True	67.8
+Autism	PHF21A	rare/curated	SFARI Gene score 1				ENSG00000135365	protein-coding gene	11p11.2	True	26.05
+Autism	PHF3	rare/curated	SFARI Gene score 1				ENSG00000118482	protein-coding gene	6q12	True	21.18
+Autism	PHIP	rare/curated	SFARI Gene score 1				ENSG00000146247	protein-coding gene	6q14.1	True	23.02
+Autism	POGZ	rare/curated	SFARI Gene score 1				ENSG00000143442	protein-coding gene	1q21.3	True	123.0
+Autism	POMGNT1	rare/curated	SFARI Gene score 1				ENSG00000085998	protein-coding gene	1p34.1	True	57.13
+Autism	PPP1R9B	rare/curated	SFARI Gene score 1				ENSG00000108819	protein-coding gene	17q21.33	True	176.77
+Autism	PPP2R5D	rare/curated	SFARI Gene score 1				ENSG00000112640	protein-coding gene	6p21.1	True	102.85
+Autism	PPP5C	rare/curated	SFARI Gene score 1				ENSG00000011485	protein-coding gene	19q13.32	True	75.3
+Autism	PRMT9	rare/curated	SFARI Gene score 1				ENSG00000164169	protein-coding gene	4q31.23	True	7.79
+Autism	PRR12	rare/curated	SFARI Gene score 1				ENSG00000126464	protein-coding gene	19q13.33	True	53.09
+Autism	PRR14L	rare/curated	SFARI Gene score 1				ENSG00000183530	protein-coding gene	22q12.2	True	14.99
+Autism	PSMD11	rare/curated	SFARI Gene score 1				ENSG00000108671	protein-coding gene	17q11.2	True	51.22
+Autism	PSMD12	rare/curated	SFARI Gene score 1				ENSG00000197170	protein-coding gene	17q24.2	True	24.8
+Autism	PSMD6	rare/curated	SFARI Gene score 1				ENSG00000163636	protein-coding gene	3p14.1	True	51.08
+Autism	PTCHD1	rare/curated	SFARI Gene score 1				ENSG00000165186	protein-coding gene	Xp22.11	True	23.18
+Autism	PTEN	rare/curated	SFARI Gene score 1				ENSG00000171862	protein-coding gene	10q23.31	True	49.11
+Autism	PTK7	rare/curated	SFARI Gene score 1				ENSG00000112655	protein-coding gene	6p21.1	True	7.24
+Autism	PTPN11	rare/curated	SFARI Gene score 1				ENSG00000179295	protein-coding gene	12q24.13	True	108.68
+Autism	RAI1	rare/curated	SFARI Gene score 1				ENSG00000108557	protein-coding gene	17p11.2	True	25.5
+Autism	RALGAPB	rare/curated	SFARI Gene score 1				ENSG00000170471	protein-coding gene	20q11.23	True	34.34
+Autism	RELN	rare/curated	SFARI Gene score 1				ENSG00000189056	protein-coding gene	7q22.1	True	161.25
+Autism	RERE	rare/curated	SFARI Gene score 1				ENSG00000142599	protein-coding gene	1p36.23	True	75.89
+Autism	RFX3	rare/curated	SFARI Gene score 1				ENSG00000080298	protein-coding gene	9p24.2	True	8.31
+Autism	RIMS1	rare/curated	SFARI Gene score 1				ENSG00000079841	protein-coding gene	6q13	True	91.96
+Autism	RNU2-2	rare/curated	SFARI Gene score 1				ENSG00000222328	non-coding RNA	11q12.3	False	
+Autism	RNU4-2	rare/curated	SFARI Gene score 1				ENSG00000202538	non-coding RNA	12q24.31	False	3.96
+Autism	RNU4-43P	GWAS-flanking	Wang K 2009	rs4307059			ENSG00000222560	pseudogene	5p14.1	False	0.0
+Autism	RNU5B-1	rare/curated	SFARI Gene score 1				ENSG00000200156	non-coding RNA	15q22	False	0.2
+Autism	RORB	rare/curated	SFARI Gene score 1				ENSG00000198963	protein-coding gene	9q21.13	True	17.02
+Autism	RP1L1	GWAS-flanking	Wu Y 2020	rs10099100			ENSG00000183638	protein-coding gene	8p23.1	False	0.04
+Autism	RUNX1T1	rare/curated	SFARI Gene score 1				ENSG00000079102	protein-coding gene	8q21.3	True	37.22
+Autism	SATB1	rare/curated	SFARI Gene score 1				ENSG00000182568	protein-coding gene	3p24.3	True	28.47
+Autism	SATB2	rare/curated	SFARI Gene score 1				ENSG00000119042	protein-coding gene	2q33.1	True	14.38
+Autism	SCN1A	rare/curated	SFARI Gene score 1				ENSG00000144285	protein-coding gene	2q24.3	True	15.14
+Autism	SCN2A	rare/curated	SFARI Gene score 1				ENSG00000136531	protein-coding gene	2q24.3	True	70.28
+Autism	SCN8A	rare/curated	SFARI Gene score 1				ENSG00000196876	protein-coding gene	12q13.13	True	28.22
+Autism	SETBP1	rare/curated	SFARI Gene score 1				ENSG00000152217	protein-coding gene	18q12.3	True	11.46
+Autism	SETD1A	rare/curated	SFARI Gene score 1				ENSG00000099381	protein-coding gene	16p11.2	True	33.86
+Autism	SETD2	rare/curated	SFARI Gene score 1				ENSG00000181555	protein-coding gene	3p21.31	True	40.28
+Autism	SETD5	rare/curated	SFARI Gene score 1				ENSG00000168137	protein-coding gene	3p25.3	True	79.39
+Autism	SF1	rare/curated	SFARI Gene score 1				ENSG00000168066	protein-coding gene	11q13.1	True	252.66
+Autism	SHANK2	rare/curated	SFARI Gene score 1				ENSG00000162105	protein-coding gene	11q13.3-q13.4	True	8.66
+Autism	SHANK3	rare/curated	SFARI Gene score 1				ENSG00000251322	protein-coding gene	22q13.33	True	261.43
+Autism	SIN3A	rare/curated	SFARI Gene score 1				ENSG00000169375	protein-coding gene	15q24.2	True	14.73
+Autism	SKI	rare/curated	SFARI Gene score 1				ENSG00000157933	protein-coding gene	1p36.33-p36.32	True	235.38
+Autism	SLC6A1	rare/curated	SFARI Gene score 1				ENSG00000157103	protein-coding gene	3p25.3	True	126.43
+Autism	SLC9A6	rare/curated	SFARI Gene score 1				ENSG00000198689	protein-coding gene	Xq26.3	True	46.89
+Autism	SMARCA1	rare/curated	SFARI Gene score 1				ENSG00000102038	protein-coding gene	Xq25-q26.1	True	38.05
+Autism	SMARCA2	rare/curated	SFARI Gene score 1				ENSG00000080503	protein-coding gene	9p24.3	True	35.99
+Autism	SMARCA4	rare/curated	SFARI Gene score 1				ENSG00000127616	protein-coding gene	19p13.2	True	65.68
+Autism	SMARCC2	rare/curated	SFARI Gene score 1				ENSG00000139613	protein-coding gene	12q13.2	True	137.29
+Autism	SON	rare/curated	SFARI Gene score 1				ENSG00000159140	protein-coding gene	21q22.11	True	53.95
+Autism	SOS2	rare/curated	SFARI Gene score 1				ENSG00000100485	protein-coding gene	14q21.3	True	21.6
+Autism	SOX5	rare/curated	SFARI Gene score 1				ENSG00000134532	protein-coding gene	12p12.1	True	3.26
+Autism	SOX7	GWAS-flanking	Wu Y 2020	rs10099100			ENSG00000171056	protein-coding gene	8p23.1	True	4.23
+Autism	SPAST	rare/curated	SFARI Gene score 1				ENSG00000021574	protein-coding gene	2p22.3	True	19.71
+Autism	SRCAP	rare/curated	SFARI Gene score 1				ENSG00000080603	protein-coding gene	16p11.2	True	49.64
+Autism	SRPRA	rare/curated	SFARI Gene score 1				ENSG00000182934	protein-coding gene	11q24.2	True	59.04
+Autism	STXBP1	rare/curated	SFARI Gene score 1				ENSG00000136854	protein-coding gene	9q34.11	True	367.5
+Autism	SYN1	rare/curated	SFARI Gene score 1				ENSG00000008056	protein-coding gene	Xp11.3-p11.23	True	295.22
+Autism	SYNGAP1	rare/curated	SFARI Gene score 1				ENSG00000197283	protein-coding gene	6p21.32	True	31.59
+Autism	TANC2	rare/curated	SFARI Gene score 1				ENSG00000170921	protein-coding gene	17q23.2-q23.3	True	15.84
+Autism	TAOK1	rare/curated	SFARI Gene score 1				ENSG00000160551	protein-coding gene	17q11.2	True	20.65
+Autism	TBCEL	rare/curated	SFARI Gene score 1				ENSG00000154114	protein-coding gene	11q23.3	True	8.17
+Autism	TBCK	rare/curated	SFARI Gene score 1				ENSG00000145348	protein-coding gene	4q24	True	11.29
+Autism	TBL1XR1	rare/curated	SFARI Gene score 1				ENSG00000177565	protein-coding gene	3q26.32	True	34.33
+Autism	TBR1	rare/curated	SFARI Gene score 1				ENSG00000136535	protein-coding gene	2q24.2	True	42.01
+Autism	TCF20	rare/curated	SFARI Gene score 1				ENSG00000100207	protein-coding gene	22q13.2	True	18.15
+Autism	TCF4	rare/curated	SFARI Gene score 1				ENSG00000196628	protein-coding gene	18q21.2	True	38.85
+Autism	TCF7L2	rare/curated	SFARI Gene score 1				ENSG00000148737	protein-coding gene	10q25.2-q25.3	True	6.45
+Autism	TEK	rare/curated	SFARI Gene score 1				ENSG00000120156	protein-coding gene	9p21.2	True	6.47
+Autism	TLE3	rare/curated	SFARI Gene score 1				ENSG00000140332	protein-coding gene	15q23	True	10.61
+Autism	TLK2	rare/curated	SFARI Gene score 1				ENSG00000146872	protein-coding gene	17q23.2	True	16.67
+Autism	TM9SF4	rare/curated	SFARI Gene score 1				ENSG00000101337	protein-coding gene	20q11.21	True	61.22
+Autism	TRAF7	rare/curated	SFARI Gene score 1				ENSG00000131653	protein-coding gene	16p13.3	True	55.05
+Autism	TRAK1	GWAS-flanking	Verma A 2024	rs554999570			ENSG00000182606	protein-coding gene	3p22.1	True	36.78
+Autism	TRIM23	rare/curated	SFARI Gene score 1				ENSG00000113595	protein-coding gene	5q12.3	True	29.3
+Autism	TRIM33	GWAS-mapped	Xia K 2013	rs6537825			ENSG00000197323	protein-coding gene	1p13.2	True	25.63
+Autism	TRIO	rare/curated	SFARI Gene score 1				ENSG00000038382	protein-coding gene	5p15.2	True	46.14
+Autism	TRIP12	rare/curated	SFARI Gene score 1				ENSG00000153827	protein-coding gene	2q36.3	True	26.12
+Autism	TRRAP	rare/curated	SFARI Gene score 1				ENSG00000196367	protein-coding gene	7q22.1	True	24.79
+Autism	TSC1	rare/curated	SFARI Gene score 1				ENSG00000165699	protein-coding gene	9q34.13	True	59.45
+Autism	TSC2	rare/curated	SFARI Gene score 1				ENSG00000103197	protein-coding gene	16p13.3	True	133.23
+Autism	TSHZ1	rare/curated	SFARI Gene score 1				ENSG00000179981	protein-coding gene	18q22.3	True	38.41
+Autism	TSHZ3	rare/curated	SFARI Gene score 1				ENSG00000121297	protein-coding gene	19q12	True	6.7
+Autism	UBAP2L	rare/curated	SFARI Gene score 1				ENSG00000143569	protein-coding gene	1q21.3	True	43.7
+Autism	UBE3A	rare/curated	SFARI Gene score 1				ENSG00000114062	protein-coding gene	15q11.2	True	16.9
+Autism	UBR1	rare/curated	SFARI Gene score 1				ENSG00000159459	protein-coding gene	15q15.2	True	16.32
+Autism	UPF3B	rare/curated	SFARI Gene score 1				ENSG00000125351	protein-coding gene	Xq24	True	41.29
+Autism	USP9X	rare/curated	SFARI Gene score 1				ENSG00000124486	protein-coding gene	Xp11.4	True	24.97
+Autism	VEZF1	rare/curated	SFARI Gene score 1				ENSG00000136451	protein-coding gene	17q22	True	23.94
+Autism	VPS13B	rare/curated	SFARI Gene score 1				ENSG00000132549	protein-coding gene	8q22.2	True	8.58
+Autism	WAC	rare/curated	SFARI Gene score 1				ENSG00000095787	protein-coding gene	10p12.1	True	162.27
+Autism	WDFY3	rare/curated	SFARI Gene score 1				ENSG00000163625	protein-coding gene	4q21.23	True	25.04
+Autism	XRN2	GWAS-flanking	Wu Y 2020	rs910805			ENSG00000088930	protein-coding gene	20p11.22	True	41.12
+Autism	YY1	rare/curated	SFARI Gene score 1				ENSG00000100811	protein-coding gene	14q32.2	True	44.14
+Autism	ZBTB20	rare/curated	SFARI Gene score 1				ENSG00000181722	protein-coding gene	3q13.31	True	1.38
+Autism	ZBTB21	rare/curated	SFARI Gene score 1				ENSG00000173276	protein-coding gene	21q22.3	True	4.7
+Autism	ZMYND8	rare/curated	SFARI Gene score 1				ENSG00000101040	protein-coding gene	20q13.12	True	28.83
+Autism	ZNF292	rare/curated	SFARI Gene score 1				ENSG00000188994	protein-coding gene	6q14.3	True	15.74
+Autism	ZNF462	rare/curated	SFARI Gene score 1				ENSG00000148143	protein-coding gene	9q31.2	True	5.16
+Autism	ZNF865	rare/curated	SFARI Gene score 1				ENSG00000261221	protein-coding gene	19q13.42	True	27.56
+Autism	ZNF877P	GWAS-flanking	Wu Y 2020	rs910805			ENSG00000226875	pseudogene	20p11.23	False	0.0
+Dysgraphia	ACTL8	GWAS-flanking	Gialluisi A 2019	rs147606256			ENSG00000117148	protein-coding gene	1p36.13	False	0.12
+Dysgraphia	ASMER1	GWAS-mapped	Gialluisi A 2019	rs2092000			ENSG00000281903	non-coding RNA	21q11.2	False	0.73
+Dysgraphia	BTG3	GWAS-brain-eQTL		rs9977139	1.0	2.687e-06	ENSG00000154640	protein-coding gene	21q21.1	True	24.48
+Dysgraphia	BTG3-AS1	GWAS-flanking	Gialluisi A 2019	rs9977139			ENSG00000280594	non-coding RNA	21q21.1	False	0.3
+Dysgraphia	C21orf91	GWAS-brain-eQTL		rs9977139	2.0	7.99049e-12	ENSG00000154642	protein-coding gene	21q21.1	True	28.96
+Dysgraphia	C21orf91-OT1	GWAS-flanking	Gialluisi A 2019	rs9977139			ENSG00000240770	non-coding RNA	21q21.1	False	0.03
+Dysgraphia	CCDC85A	GWAS-mapped	Gialluisi A 2019	rs965255			ENSG00000055813	protein-coding gene	2p16.1	True	27.31
+Dysgraphia	CDK1	GWAS-mapped	Luciano M 2013	rs3213056			ENSG00000170312	protein-coding gene	10q21.2	False	0.71
+Dysgraphia	DAZAP1	GWAS-mapped	Luciano M 2013	rs4807927			ENSG00000071626	protein-coding gene	19p13.3	True	76.81
+Dysgraphia	DDX27	GWAS-flanking	Eising E 2022	rs6067007			ENSG00000124228	protein-coding gene	20q13.13	True	54.89
+Dysgraphia	DNAAF4	rare/curated	Abbott et al. 2017 (candidate SNP, preliminary)				ENSG00000256061	protein-coding gene	15q21.3	True	2.57
+Dysgraphia	DNAJC8P3	GWAS-flanking	Gialluisi A 2019	rs74702439			ENSG00000254183	pseudogene	8q24.3	False	0.0
+Dysgraphia	ETV1	GWAS-flanking	Luciano M 2013	rs13307587			ENSG00000006468	protein-coding gene	7p21.2	True	174.6
+Dysgraphia	GK2	GWAS-flanking	Eising E 2022	rs75569123			ENSG00000196475	protein-coding gene	4q21.21	False	0.0
+Dysgraphia	GPR37	GWAS-mapped	Luciano M 2013	rs7802263			ENSG00000170775	protein-coding gene	7q31.33	True	151.73
+Dysgraphia	HMGB3P23	GWAS-flanking	Gialluisi A 2019	rs1331226			ENSG00000235148	pseudogene	9p21.1	False	0.0
+Dysgraphia	JKAMPP1	GWAS-flanking	Luciano M 2013	rs12351590			ENSG00000231491	pseudogene	9p23	False	0.0
+Dysgraphia	KCNH1	GWAS-mapped	Eising E 2022	rs4951642			ENSG00000143473	protein-coding gene	1q32.2	True	6.42
+Dysgraphia	KCNIP1	GWAS-mapped	Benchek P 2021	rs10475950			ENSG00000182132	protein-coding gene	5q35.1	True	26.76
+Dysgraphia	KCNIP1-AS1	GWAS-mapped	Benchek P 2021	rs10475950			ENSG00000253591	non-coding RNA	5q35.1	False	0.03
+Dysgraphia	LINC00609	GWAS-brain-eQTL;GWAS-mapped	Gialluisi A 2019	rs12881152	2.0	3.54093e-06	ENSG00000257585	non-coding RNA	14q13.2-q13.3	False	8.64
+Dysgraphia	LINC00989	GWAS-flanking	Eising E 2022	rs75569123			ENSG00000250334	non-coding RNA	4q21.21	False	0.05
+Dysgraphia	LINC01256	GWAS-flanking	Gialluisi A 2019	rs79630021			ENSG00000251398	non-coding RNA	4q28.3	False	0.0
+Dysgraphia	LINC01654	GWAS-flanking	Gialluisi A 2019	rs147606256			ENSG00000261781	non-coding RNA	1p36.13	False	0.13
+Dysgraphia	LINC02086	GWAS-mapped	Gialluisi A 2019	rs55804472			ENSG00000244649	non-coding RNA	17q21.32	False	0.01
+Dysgraphia	LINC02494	GWAS-flanking	Gialluisi A 2019	rs149284418			ENSG00000250340	non-coding RNA	4q13.1	False	0.0
+Dysgraphia	LINC02619	GWAS-flanking	Gialluisi A 2019	rs149284418			ENSG00000249382	non-coding RNA	4q13.1	False	0.0
+Dysgraphia	LINC02668	GWAS-flanking	Luciano M 2013	rs17135159			ENSG00000226762	non-coding RNA	10p15.2	False	4.37
+Dysgraphia	LINC02669	GWAS-flanking	Luciano M 2013	rs17135159			ENSG00000233321	non-coding RNA	10p15.2	False	0.0
+Dysgraphia	LINC03131	GWAS-flanking	Luciano M 2013	rs12351590			ENSG00000270372	non-coding RNA	9p23	False	0.0
+Dysgraphia	LTK	GWAS-mapped	Eising E 2022	rs4924549			ENSG00000062524	protein-coding gene	15q15.1	True	4.46
+Dysgraphia	LYPD6	GWAS-flanking	Gialluisi A 2019	rs79349911			ENSG00000187123	protein-coding gene	2q23.2	True	5.06
+Dysgraphia	MCHR2	GWAS-flanking	Gialluisi A 2019	rs4990843			ENSG00000152034	protein-coding gene	6q16.2	True	4.93
+Dysgraphia	MIR4472-1	GWAS-flanking	Gialluisi A 2019	rs74702439			ENSG00000265247	non-coding RNA	8q24.3	False	0.0
+Dysgraphia	MLLT3	GWAS-flanking	Gialluisi A 2019	rs12235874			ENSG00000171843	protein-coding gene	9p21.3	True	7.39
+Dysgraphia	MMADHC	GWAS-flanking	Gialluisi A 2019	rs79349911			ENSG00000168288	protein-coding gene	2q23.2	True	58.66
+Dysgraphia	NALF1	GWAS-mapped	Luciano M 2013	rs9520462			ENSG00000204442	protein-coding gene	13q33.3	True	12.19
+Dysgraphia	NRXN1	GWAS-mapped	Gialluisi A 2019	rs3892750			ENSG00000179915	protein-coding gene	2p16.3	True	24.73
+Dysgraphia	OTOL1	GWAS-flanking	Luciano M 2013	rs12493123			ENSG00000182447	protein-coding gene	3q26.1	False	0.08
+Dysgraphia	PCDH10-DT	GWAS-flanking	Gialluisi A 2019	rs79630021			ENSG00000250241	non-coding RNA	4q28.3	False	4.1
+Dysgraphia	PLA2G4B	GWAS-brain-eQTL		rs4924549	1.0	1.02094e-05	ENSG00000243708	protein-coding gene	15q15.1	True	275.25
+Dysgraphia	PRKCH	GWAS-mapped	Luciano M 2013	rs17098356			ENSG00000027075	protein-coding gene	14q23.1	True	9.07
+Dysgraphia	PTPN13	GWAS-brain-eQTL;GWAS-mapped	Gialluisi A 2019	rs10013467	5.0	3.89153e-09	ENSG00000163629	protein-coding gene	4q21.3	True	9.33
+Dysgraphia	RAN	GWAS-flanking	Benchek P 2021	rs11061229			ENSG00000132341	protein-coding gene	12q24.33	True	116.52
+Dysgraphia	RBMX2P4	GWAS-flanking	Luciano M 2013	rs13307587			ENSG00000230879	pseudogene	7p21.3	False	0.0
+Dysgraphia	REEP6	GWAS-brain-eQTL		rs4807927	1.0	2.13909e-05	ENSG00000115255	protein-coding gene	19p13.3	True	20.81
+Dysgraphia	RIT2	GWAS-flanking	Benchek P 2021	rs79681396			ENSG00000152214	protein-coding gene	18q12.3	True	96.45
+Dysgraphia	RNA5SP281	GWAS-flanking	Gialluisi A 2019	rs1331226			ENSG00000252313	pseudogene	9p21.1	False	0.0
+Dysgraphia	RPAP1	GWAS-brain-eQTL		rs4924549	4.0	5.40459e-11	ENSG00000103932	protein-coding gene	15q15.1	True	12.01
+Dysgraphia	SLC24A2	GWAS-flanking	Gialluisi A 2019	rs12235874			ENSG00000155886	protein-coding gene	9p22.1	True	31.07
+Dysgraphia	SLCO1B3	GWAS-mapped	Benchek P 2021	rs4762797			ENSG00000111700	protein-coding gene	12p12.2	False	0.0
+Dysgraphia	SLCO1B3-SLCO1B7	GWAS-mapped	Benchek P 2021	rs4762797			ENSG00000257046	other	12p12.2	False	
+Dysgraphia	SPAM1	GWAS-mapped	Benchek P 2021	rs12673406			ENSG00000106304	protein-coding gene	7q31.32	False	0.0
+Dysgraphia	STAU1	GWAS-flanking	Eising E 2022	rs6067007			ENSG00000124214	protein-coding gene	20q13.13	True	58.69
+Dysgraphia	SYT4	GWAS-flanking	Benchek P 2021	rs79681396			ENSG00000132872	protein-coding gene	18q12.3	True	296.56
+Dysgraphia	TEX48	GWAS-mapped	Gialluisi A 2019	rs147437233			ENSG00000230601	protein-coding gene	9q32	False	0.13
+Dysgraphia	TMCO1	GWAS-mapped	Gialluisi A 2019	rs2790051			ENSG00000143183	protein-coding gene	1q24.1	True	20.51
+Dysgraphia	TMCO1-AS1	GWAS-mapped	Gialluisi A 2019	rs2790051			ENSG00000224358	non-coding RNA	1q24.1	False	0.33
+Dysgraphia	TMEM170B	GWAS-flanking	Luciano M 2013	rs479526			ENSG00000205269	protein-coding gene	6p24.2	True	18.2
+Dysgraphia	TOMM22P6	GWAS-flanking	Luciano M 2013	rs12493123			ENSG00000241874	pseudogene	3q26.1	False	0.0
+Dysgraphia	UNC5B	GWAS-mapped	Eising E 2022	rs12355039			ENSG00000107731	protein-coding gene	10q22.1	True	55.45
+Dysgraphia	ZNF385D	GWAS-mapped	Gialluisi A 2019	rs12489919			ENSG00000151789	protein-coding gene	3p24.3	True	13.61
+Dysgraphia	ZNF423	GWAS-mapped	Gialluisi A 2019	rs56295507			ENSG00000102935	protein-coding gene	16q12.1	True	7.98
+Dyslexia	ACADS	GWAS-brain-eQTL		rs4767921	1.0	0.000116447	ENSG00000122971	protein-coding gene	12q24.31	True	16.98
+Dyslexia	ALDH2	GWAS-brain-eQTL		rs7310615	1.0	0.000150939	ENSG00000111275	protein-coding gene	12q24.12	True	85.96
+Dyslexia	AMIGO1	GWAS-brain-eQTL		rs2091329	1.0	6.7956e-05	ENSG00000181754	protein-coding gene	1p13.3	True	44.48
+Dyslexia	ARFGEF2	GWAS-mapped	Doust C 2022	rs11393101			ENSG00000124198	protein-coding gene	20q13.13	True	18.17
+Dyslexia	ARL14EP	GWAS-brain-eQTL		rs676217	4.0	1.10674e-16	ENSG00000152219	protein-coding gene	11p14.1	True	14.02
+Dyslexia	ARL14EP-DT	GWAS-mapped	Doust C 2022	rs676217			ENSG00000254532	non-coding RNA	11p14.1	False	0.24
+Dyslexia	ATXN1-AS1	GWAS-flanking	Doust C 2022	rs2876430			ENSG00000229931	non-coding RNA	6p22.3	False	3.16
+Dyslexia	BABAM2	GWAS-mapped	Doust C 2022	rs1969131			ENSG00000158019	protein-coding gene	2p23.2	True	27.95
+Dyslexia	BCL11B	GWAS-mapped	Doust C 2022	rs35131341			ENSG00000127152	protein-coding gene	14q32.2	True	17.03
+Dyslexia	C1orf87	GWAS-mapped	Doust C 2022	rs12737449			ENSG00000162598	protein-coding gene	1p32.1	True	1.72
+Dyslexia	CABP1-DT	GWAS-mapped	Doust C 2022	rs4767921			ENSG00000256008	non-coding RNA	12q24.31	False	16.31
+Dyslexia	CACNA1D	rare/curated	Marianski et al. 2026 (exome, preliminary)				ENSG00000157388	protein-coding gene	3p21.1	True	6.17
+Dyslexia	CACNA1G	rare/curated	Marianski et al. 2026 (exome, preliminary)				ENSG00000006283	protein-coding gene	17q21.33	True	32.6
+Dyslexia	CADM2	GWAS-mapped	Doust C 2022	rs10511073			ENSG00000175161	protein-coding gene	3p12.1	True	36.41
+Dyslexia	CALN1	GWAS-mapped	Doust C 2022	rs77059784			ENSG00000183166	protein-coding gene	7q11.22	True	91.98
+Dyslexia	CCDC171	GWAS-brain-eQTL;GWAS-mapped	Doust C 2022	rs3122702	13.0	1.5991300000000002e-18	ENSG00000164989	protein-coding gene	9p22.3	True	2.36
+Dyslexia	CDK8	GWAS-flanking	Doust C 2022	rs375018025			ENSG00000132964	protein-coding gene	13q12.13	True	24.91
+Dyslexia	CLDN3	rare/curated	Marianski et al. 2026 (exome, preliminary)				ENSG00000165215	protein-coding gene	7q11.23	True	12.19
+Dyslexia	CNGB1	rare/curated	Marianski et al. 2026 (exome, preliminary)				ENSG00000070729	protein-coding gene	16q21	True	6.06
+Dyslexia	COG5	GWAS-mapped	Doust C 2022	rs3839821			ENSG00000164597	protein-coding gene	7q22.3	True	9.25
+Dyslexia	COMMD7	GWAS-brain-eQTL		rs4911257	1.0	6.82509e-05	ENSG00000149600	protein-coding gene	20q11.21	True	53.25
+Dyslexia	CP	rare/curated	Marianski et al. 2026 (exome, preliminary)				ENSG00000047457	protein-coding gene	3q24-q25.1	True	10.19
+Dyslexia	CRAT	GWAS-brain-eQTL		rs9696811	4.0	1.68341e-08	ENSG00000095321	protein-coding gene	9q34.11	True	40.56
+Dyslexia	CRTAC1	GWAS-flanking	Doust C 2022	rs10786387			ENSG00000095713	protein-coding gene	10q24.2	True	20.01
+Dyslexia	CSE1L-DT	GWAS-mapped	Doust C 2022	rs11393101			ENSG00000227431	non-coding RNA	20q13.13	False	0.04
+Dyslexia	CYB561	GWAS-brain-eQTL		rs72841395	8.0	1.18704e-13	ENSG00000008283	protein-coding gene	17q23.3	True	27.42
+Dyslexia	CYB561D1	GWAS-mapped	Doust C 2022	rs2091329			ENSG00000174151	protein-coding gene	1p13.3	True	24.73
+Dyslexia	DCST1	GWAS-brain-eQTL		rs4845687	1.0	0.000100292	ENSG00000163357	protein-coding gene	1q21.3	False	0.34
+Dyslexia	DCST2	GWAS-brain-eQTL		rs4845687	5.0	1.13331e-06	ENSG00000163354	protein-coding gene	1q21.3	True	3.79
+Dyslexia	DHRS11	GWAS-brain-eQTL		rs34349354	11.0	1.4270899999999999e-25	ENSG00000278535	protein-coding gene	17q12	True	23.77
+Dyslexia	DNMT3B	GWAS-brain-eQTL;GWAS-mapped	Doust C 2022	rs4911257	2.0	1.09379e-12	ENSG00000088305	protein-coding gene	20q11.21	True	5.42
+Dyslexia	ESRRG	GWAS-mapped	Doust C 2022	rs35570426			ENSG00000196482	protein-coding gene	1q41	True	3.93
+Dyslexia	FHIP1A	GWAS-brain-eQTL;GWAS-mapped	Doust C 2022	rs4696277	2.0	2.55156e-15	ENSG00000164142	protein-coding gene	4q31.3	True	1.98
+Dyslexia	GATB	GWAS-brain-eQTL		rs4696277	4.0	1.96598e-10	ENSG00000059691	protein-coding gene	4q31.3	True	46.73
+Dyslexia	GGNBP2	GWAS-brain-eQTL;GWAS-mapped	Doust C 2022	rs34349354	3.0	1.70508e-05	ENSG00000278311	protein-coding gene	17q12	True	47.62
+Dyslexia	GMFG	GWAS-mapped	Doust C 2022	rs60963584			ENSG00000130755	protein-coding gene	19q13.2	True	11.54
+Dyslexia	GMPPB	GWAS-brain-eQTL		rs2624839	3.0	1.59379e-05	ENSG00000173540	protein-coding gene	3p21.31	True	12.46
+Dyslexia	HECTD4	GWAS-brain-eQTL		rs7310615	1.0	0.000139601	ENSG00000173064	protein-coding gene	12q24.13	True	81.69
+Dyslexia	HNRNPA1P57	GWAS-flanking	Doust C 2022	rs906549			ENSG00000237442	pseudogene	2p22.1	False	0.0
+Dyslexia	HYAL3	GWAS-brain-eQTL		rs2624839	8.0	1.24376e-07	ENSG00000186792	protein-coding gene	3p21.31	True	12.4
+Dyslexia	IER5L	GWAS-flanking	Doust C 2022	rs9696811			ENSG00000188483	protein-coding gene	9q34.11	True	10.23
+Dyslexia	INKA1	GWAS-brain-eQTL		rs2624839	2.0	1.2473e-05	ENSG00000185614	protein-coding gene	3p21.31	True	8.67
+Dyslexia	KCNN3	GWAS-brain-eQTL;GWAS-flanking	Doust C 2022	rs4845687	5.0	6.06899e-06	ENSG00000143603	protein-coding gene	1q21.3	True	11.06
+Dyslexia	LDHAP3	GWAS-flanking	Doust C 2022	rs906549			ENSG00000236090	pseudogene	2p21	False	0.1
+Dyslexia	LINC01911	GWAS-flanking	Doust C 2022	rs497418			ENSG00000231040	non-coding RNA	2q22.3	False	0.0
+Dyslexia	LINC02053	GWAS-flanking	Doust C 2022	rs7625418			ENSG00000241696	non-coding RNA	3q26.33	False	0.0
+Dyslexia	MAPRE1	GWAS-brain-eQTL		rs4911257	1.0	3.62201e-06	ENSG00000101367	protein-coding gene	20q11.21	True	78.06
+Dyslexia	MIR3912	GWAS-flanking	Doust C 2022	rs59261790			ENSG00000264249	non-coding RNA	5q35.1	False	0.0
+Dyslexia	MIR892C	GWAS-flanking	Doust C 2022	rs5904158			ENSG00000252219	non-coding RNA	Xq27.3	False	0.0
+Dyslexia	MITF	GWAS-mapped	Doust C 2022	rs13097431			ENSG00000187098	protein-coding gene	3p13	True	5.91
+Dyslexia	MST1R	GWAS-brain-eQTL		rs2624839	3.0	1.02667e-07	ENSG00000164078	protein-coding gene	3p21.31	True	1.59
+Dyslexia	MYO19	GWAS-brain-eQTL		rs34349354	3.0	2.59182e-06	ENSG00000278259	protein-coding gene	17q12	True	13.27
+Dyslexia	NAA80	GWAS-brain-eQTL		rs2624839	1.0	5.1214e-06	ENSG00000243477	protein-coding gene	3p21.31	True	27.58
+Dyslexia	NEUROD2	GWAS-flanking	Doust C 2022	rs12453682			ENSG00000171532	protein-coding gene	17q12	True	192.0
+Dyslexia	PCGF6	GWAS-mapped	Doust C 2022	rs34732054			ENSG00000156374	protein-coding gene	10q24.33	True	12.39
+Dyslexia	PGAP3	GWAS-brain-eQTL		rs12453682	4.0	1.18738e-06	ENSG00000161395	protein-coding gene	17q12	True	23.42
+Dyslexia	PMVK	GWAS-brain-eQTL;GWAS-flanking	Doust C 2022	rs4845687	2.0	1.01919e-13	ENSG00000163344	protein-coding gene	1q21.3	True	78.14
+Dyslexia	POU6F2	GWAS-mapped	Doust C 2022	rs62453457			ENSG00000106536	protein-coding gene	7p14.1	True	1.93
+Dyslexia	PPP1R1B	GWAS-flanking	Doust C 2022	rs12453682			ENSG00000131771	protein-coding gene	17q12	True	1254.74
+Dyslexia	PPP2R1B	GWAS-mapped	Doust C 2022	rs138127836			ENSG00000137713	protein-coding gene	11q23.1	True	19.77
+Dyslexia	PPP2R3A	GWAS-brain-eQTL;GWAS-mapped	Doust C 2022	rs13082684	1.0	5.79055e-05	ENSG00000073711	protein-coding gene	3q22.2-q22.3	True	5.57
+Dyslexia	PSRC1	GWAS-brain-eQTL		rs2091329	2.0	5.24531e-08	ENSG00000134222	protein-coding gene	1p13.3	True	98.09
+Dyslexia	PTPA	GWAS-brain-eQTL;GWAS-flanking	Doust C 2022	rs9696811	2.0	3.40157e-07	ENSG00000119383	protein-coding gene	9q34.11	True	89.81
+Dyslexia	R3HCC1L	GWAS-brain-eQTL;GWAS-flanking	Doust C 2022	rs10786387	1.0	3.53911e-05	ENSG00000166024	protein-coding gene	10q24.2	True	13.49
+Dyslexia	RALBP1P1	GWAS-flanking	Doust C 2022	rs7625418			ENSG00000239880	pseudogene	3q26.33	False	0.02
+Dyslexia	RBM6	GWAS-brain-eQTL		rs2624839	11.0	1.86609e-10	ENSG00000004534	protein-coding gene	3p21.31	True	122.07
+Dyslexia	RFTN2	GWAS-mapped	Doust C 2022	rs72916919			ENSG00000162944	protein-coding gene	2q33.1	True	27.34
+Dyslexia	RNF123	GWAS-brain-eQTL		rs2624839	4.0	3.60969e-07	ENSG00000164068	protein-coding gene	3p21.31	True	35.67
+Dyslexia	RNU6-692P	GWAS-flanking	Doust C 2022	rs497418			ENSG00000207225	pseudogene	2q22.3	False	0.0
+Dyslexia	RPL7P20	GWAS-flanking	Doust C 2022	rs41012			ENSG00000254252	pseudogene	5q34	False	0.0
+Dyslexia	RPLP0P9	GWAS-flanking	Doust C 2022	rs41012			ENSG00000229119	pseudogene	5q34	False	1.73
+Dyslexia	RPSAP71	GWAS-flanking	Doust C 2022	rs59261790			ENSG00000254256	pseudogene	5q35.1	False	0.43
+Dyslexia	SATB2	GWAS-mapped	Doust C 2022	rs6435017			ENSG00000119042	protein-coding gene	2q33.1	True	14.38
+Dyslexia	SEMA3F	GWAS-mapped	Doust C 2022	rs2624839			ENSG00000001617	protein-coding gene	3p21.31	True	5.63
+Dyslexia	SGCD	GWAS-mapped	Doust C 2022	rs867009			ENSG00000170624	protein-coding gene	5q33.2-q33.3	True	6.59
+Dyslexia	SH2B3	GWAS-mapped	Doust C 2022	rs7310615			ENSG00000111252	protein-coding gene	12q24.12	True	10.09
+Dyslexia	SH3D19	GWAS-brain-eQTL		rs4696277	3.0	1.37759e-09	ENSG00000109686	protein-coding gene	4q31.3	True	8.62
+Dyslexia	SLITRK2	GWAS-flanking	Doust C 2022	rs5904158			ENSG00000185985	protein-coding gene	Xq27.3	True	12.28
+Dyslexia	STMND1	GWAS-flanking	Doust C 2022	rs2876430			ENSG00000230873	protein-coding gene	6p22.3	False	0.23
+Dyslexia	SYPL2	GWAS-brain-eQTL		rs2091329	3.0	1.0086e-15	ENSG00000143028	protein-coding gene	1p13.3	True	1.22
+Dyslexia	TANC2	GWAS-brain-eQTL;GWAS-mapped	Doust C 2022	rs72841395	1.0	3.56683e-06	ENSG00000170921	protein-coding gene	17q23.2-q23.3	True	15.84
+Dyslexia	TMEM182	GWAS-mapped	Doust C 2022	rs367982014			ENSG00000170417	protein-coding gene	2q12.1	True	2.0
+Dyslexia	TTC14	GWAS-brain-eQTL		rs7625418	1.0	1.203e-05	ENSG00000163728	protein-coding gene	3q26.33	True	19.77
+Dyslexia	WASF3	GWAS-flanking	Doust C 2022	rs375018025			ENSG00000132970	protein-coding gene	13q12.13	True	114.24

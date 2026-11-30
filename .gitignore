@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.dta
+*.gz
+*.csv.gz
+data/
+.ipynb_checkpoints/

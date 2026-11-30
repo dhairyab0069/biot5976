@@ -1,0 +1,23 @@
+,lifetime (main),current (check)
+children,50804.0,50714.0
+weighted OR,8.985,9.182
+log OR,2.1955,2.2172
+bootstrap resamples,2000.0,2000.0
+bootstrap SE of log OR,0.0947,0.0976
+z = log OR / SE,23.19,22.72
+"p-value (two-sided, normal)",6.325868195238639e-119,2.8959699956090514e-114
+resamples with log OR <= 0,0.0,0.0
+log OR 95% low,2.0059,2.0343
+log OR 95% high,2.3798,2.4084
+OR 95% low,7.43,7.65
+OR 95% high,10.8,11.12
+unweighted OR,8.65,8.873
+unweighted log OR,2.1575,2.183
+unweighted SE (Woolf),0.0437,0.0449
+unweighted z,49.34,48.62
+unweighted chi-square p,0.0,0.0
+unweighted Fisher exact p,0.0,0.0
+n11 both,1230.0,1141.0
+n10 autism only,1120.0,1085.0
+n01 ADHD only,5459.0,5138.0
+n00 neither,42995.0,43350.0
