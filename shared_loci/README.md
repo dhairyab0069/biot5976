@@ -1,6 +1,6 @@
 # Shared ADHD and autism risk loci from public GWAS statistics
 
-Dhairya Bhatia, directed study (CSGO)
+Dhairya Bhatia, BIOT 5976 directed study
 
 ## What this is
 A script that finds which genome positions (loci) carry risk signal in both ADHD and autism, using only public GWAS summary statistics. It uses no All of Us data.
