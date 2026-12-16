@@ -248,3 +248,54 @@ def cdc_check(paths):		# compare my weighted shares with published CDC figures, 
     e = d[d.sc_age_years == 8]
     rows.append({"measure": "Autism ever diagnosed, age 8, 2022", "mine %": round(100 * wmean(e.ASD, e.fwc), 1), "published %": 3.2, "source": "Shaw et al. 2025, ADDM records review (1 in 31)"})
     return pd.DataFrame(rows).set_index("measure")
+
+
+def comorbidity_measures(d, a="ASD", b="ADHD"):		# effect sizes for co-occurrence, all from the weighted 2x2 table
+    w = d.fwc.values; x, y = d[a].values, d[b].values
+    n11 = w[(x == 1) & (y == 1)].sum(); n10 = w[(x == 1) & (y == 0)].sum()
+    n01 = w[(x == 0) & (y == 1)].sum(); n00 = w[(x == 0) & (y == 0)].sum(); n = n11 + n10 + n01 + n00
+    p_a, p_b, p_ab = (n11 + n10) / n, (n11 + n01) / n, n11 / n
+    risk_with, risk_without = n11 / (n11 + n10), n01 / (n01 + n00)
+    odds = n11 * n00 / (n10 * n01)
+    return np.array([p_ab / (p_a * p_b),		# observed / expected co-occurrence: 1 if the two were unrelated
+                     risk_with / risk_without,		# risk ratio: ADHD risk with autism vs without
+                     100 * (risk_with - risk_without),		# risk difference in percentage points
+                     odds,		# odds ratio
+                     (odds - 1) / (odds + 1)])		# Yule's Q: -1 to 1, 0 if unrelated
+
+
+def comorbidity_table(base, B=2000, seed=1):		# intervals instead of p-values: the result is significant at 5% when the 95% interval excludes "no association"
+    from processing import strat_boot_values
+    est = comorbidity_measures(base)
+    boot = strat_boot_values(base, comorbidity_measures, B=B, seed=seed)
+    lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+    null = [1, 1, 0, 1, 0]
+    names = ["Observed / expected co-occurrence", "Risk ratio (ADHD | autism vs no autism)", "Risk difference (percentage points)", "Odds ratio", "Yule's Q"]
+    return pd.DataFrame({"estimate": est.round(3), "CI low": lo.round(3), "CI high": hi.round(3), "no-association value": null,
+                         "interval excludes it": [(l > n0) or (h < n0) for l, h, n0 in zip(lo, hi, null)]}, index=names)
+
+
+def subsample_check(base, sizes=(200, 500, 1000, 2000, 5000), reps=1000, seed=1):		# does the result need 50,000 children? redo it in small random samples
+    from scipy import stats
+    rng = np.random.default_rng(seed); rows = []
+    for n in sizes:
+        ors, ps, sig = [], [], 0
+        for _ in range(reps):
+            s = base.sample(n, random_state=int(rng.integers(1e9)))
+            ct = pd.crosstab(s.ASD, s.ADHD).reindex(index=[0, 1], columns=[0, 1], fill_value=0).values
+            if (ct == 0).any(): ps.append(1.0); continue		# no child with one of the combinations: the odds ratio is undefined
+            p = stats.fisher_exact(ct)[1]
+            ors.append(weighted_or(s)); ps.append(p); sig += p < 0.05
+        ors = np.array(ors)
+        rows.append({"children": n, "median OR": round(np.median(ors), 2), "middle 95% of ORs": f"{np.percentile(ors, 2.5):.1f}-{np.percentile(ors, 97.5):.1f}",
+                     "% of samples with p < 0.05": round(100 * sig / reps, 1), "median p": f"{np.median(ps):.1e}"})		# the p-value shrinks with sample size while the odds ratio stays put
+    return pd.DataFrame(rows).set_index("children")
+
+
+def missing_bounds(raw):		# worst cases for the children with a missing autism or ADHD answer
+    asd, adhd, w = raw.k2q35a.map(YES_NO), raw.k2q31a.map(YES_NO), raw.fwc
+    def wor(x, y):
+        return w[(x == 1) & (y == 1)].sum() * w[(x == 0) & (y == 0)].sum() / (w[(x == 1) & (y == 0)].sum() * w[(x == 0) & (y == 1)].sum())
+    cases = [("dropped (main analysis)", None, None), ("missing set to no for both", 0, 0), ("missing set to yes for both", 1, 1),
+             ("missing autism yes, ADHD no", 1, 0), ("missing autism no, ADHD yes", 0, 1)]
+    return pd.Series({lab: round(wor(asd if fa is None else asd.fillna(fa), adhd if fb is None else adhd.fillna(fb)), 2) for lab, fa, fb in cases}, name="weighted OR")
