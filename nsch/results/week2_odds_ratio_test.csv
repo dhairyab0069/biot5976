@@ -5,7 +5,7 @@ log OR,2.1955,2.2172
 bootstrap resamples,2000.0,2000.0
 bootstrap SE of log OR,0.0947,0.0976
 z = log OR / SE,23.19,22.72
-"p-value (two-sided, normal)",6.325868195238639e-119,2.8959699956090514e-114
+"p-value (two-sided, normal)",6.325868195238641e-119,2.895969995609051e-114
 resamples with log OR <= 0,0.0,0.0
 log OR 95% low,2.0059,2.0343
 log OR 95% high,2.3798,2.4084

@@ -1,0 +1,7 @@
+,adjusted OR,CI low,CI high
+autism (ever told),9.0,7.32,11.32
+age (per year),1.16,1.15,1.17
+female vs male,0.63,0.56,0.71
+parent: high school vs less,1.32,0.98,1.92
+parent: more than high school vs less,1.47,1.18,2.03
+children in model,50804.0,,

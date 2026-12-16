@@ -30,3 +30,10 @@ A script that finds which genome positions (loci) carry risk signal in both ADHD
 - These are positions on the genome, not causal variants or genes.
 
 Files in `results/`: `adhd_loci_in_autism.tsv`, `autism_loci_in_adhd.tsv`, `loci_suggestive_in_both.tsv`, `adhd_top_loci_direction.tsv`.
+
+## Genetic correlation (added December 2026)
+`ldsc_rg.py` estimates the ADHD-autism genetic correlation by cross-trait LD score regression (Bulik-Sullivan et al. 2015): HapMap3 SNPs with INFO above 0.9, the 1000 Genomes European LD scores as reference and weights, two-step weights and a 200-block jackknife.
+
+- Result: rg = 0.44 (SE 0.05, p = 3e-19) over 1,037,661 SNPs. Observed-scale SNP heritability 0.09 (ADHD) and 0.19 (autism). File: `results/ldsc_rg.tsv`.
+- The cross-trait intercept is 0.27, which is expected from the shared iPSYCH samples. LD score regression separates that overlap from genetic covariance, which the 86% sign-agreement figure above cannot.
+- The published estimate with an earlier ADHD GWAS is 0.36 (Grove et al. 2019). This is a compact re-implementation, not the official `ldsc` package.

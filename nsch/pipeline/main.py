@@ -1,7 +1,7 @@
 import warnings
 from pathlib import Path
 import pandas as pd
-import cleaning, experiments
+import cleaning, experiments, plots
 
 warnings.filterwarnings("ignore", category=pd.errors.PerformanceWarning)		# hide a harmless speed warning instead of rebuilding the wide survey table
 OUT = Path(__file__).resolve().parent.parent / "results"		# save csv files instead of only printing, so every slide number traces to a file
@@ -25,6 +25,15 @@ def main():
     show("Week 2: conditional probabilities", cond, "week2_conditional")
     show("Week 2: log odds ratio, z-score and p-value (2,000 resamples)", experiments.or_test(base), "week2_odds_ratio_test")		# added after the review: an odds ratio needs a p-value and a cut-off
     show("Sensitivity: current instead of lifetime diagnosis", experiments.sensitivity_current(base), "sensitivity_current")
+    s, sample, var, load, cent, recode = experiments.week3(base)
+    show("Week 3: recode of the eight items", recode, "week3_recode")
+    show("Week 3: sample (ages 6 to 17, all eight items answered)", sample, "week3_sample")
+    show("Week 3: variance explained", var, "week3_variance")
+    show("Week 3: loadings", load, "week3_loadings")
+    show("Week 3: group centres on PC1 and PC2", cent, "week3_centroids")
+    show("Week 3: check without the reversal", experiments.week3_no_reverse_check(base), "week3_no_reverse_check")
+    plots.scree(var, OUT / "week3_scree.png")
+    plots.centroids(s, cent, OUT / "week3_centroids.png")
 
 
 if __name__ == "__main__":
