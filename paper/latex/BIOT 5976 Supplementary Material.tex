@@ -1,0 +1,333 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,top=1in,bottom=1in,left=1.25in,right=1.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[font=small,labelsep=colon]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{center}
+\rule{\linewidth}{2pt}\\[8pt]
+{\LARGE\bfseries Supplementary Material}\\[6pt]
+{\large Are Autism and ADHD Two Conditions, or Two Views of One? Co-occurrence in national survey records and shared genetic risk from public GWAS data}\\[4pt]
+\rule{\linewidth}{0.8pt}\\[12pt]
+\textbf{Dhairya Bhatia}\\
+BIOT 5976 Directed Study, Northeastern University, Boston, MA\\
+\textit{Supervisor: Prof.\ Sudhakaran Prabakaran \textperiodcentered\ December 2026}
+\end{center}
+This document supplements the paper. Table and figure numbers without an S refer to the main paper. It gives an index of every experiment, a glossary of key terms, a short account of each experiment and what it found, the variables used, how the samples were formed, a side-by-side comparison of p-values and intervals, the complete co-occurrence statistics, the survey analyses that are outside the paper’s two questions, the full genetic output, the analytic choices with the alternatives considered, and the steps to reproduce every number.
+
+\subsection*{S1 Index of all experiments}
+\begin{table}[h!]\centering\small\caption{Every experiment run for this study, the notebook section that runs it (Part 1: notebooks/01\_survey\_comorbidity.ipynb; Part 2: notebooks/02\_genetic\_overlap.ipynb), its saved results in results/ and where it appears.}
+\begin{tabular}{p{1.86in}p{1.30in}p{1.49in}p{0.93in}}\toprule
+\textbf{Experiment} & \textbf{Notebook section} & \textbf{Result file(s)} & \textbf{Where reported} \\\midrule
+Groups and weighted prevalence & Part 1, §1–2 & groups, prevalence & Table 1, Figure 1 \\
+Comorbidity effect sizes with intervals & Part 1, §3 & comorbidity\_measures & Table 2 \\
+Odds-ratio test (bootstrap SE, z, p) & Part 1, §6 & odds\_ratio\_pvalue\_comparison & Tables S5, S7 \\
+Current instead of lifetime diagnosis & Part 1, §4 & current\_diagnosis & Section 4.2, Table S8 \\
+Adjusted odds ratio (Model A) & Part 1, §4 & model\_a\_adjusted & Table 3 \\
+Replication by year and by sex & Part 1, §4 & replication\_by\_year, odds\_ratio\_by\_sex & Figure 2 \\
+Odds ratio in small random samples & Part 1, §5 & comorbidity\_subsamples & Table S6 \\
+Worst cases for missing answers & Part 1, §5 & comorbidity\_missing\_bounds & Table S8 \\
+Check against published CDC figures & Part 1, §4 & cdc\_check & Section 4.1, Table S10 \\
+Phenotype association lookup table & Part 1, §6 & phenotype\_table & Table S10, Figure S1 \\
+PCA of eight behaviour items & Part 1, §6 & pca\_* & Table S11, Figure S2 \\
+Matched-control comparisons & Part 1, §6 & matched\_design & Table S12 \\
+Autism severity by ADHD (Model B) & Part 1, §6 & model\_b\_severity & Table S13 \\
+Shared genome-wide loci & Part 2, §2 & adhd\_loci\_in\_autism, autism\_loci\_in\_adhd, loci\_suggestive\_in\_both & Table 4, Table S15 \\
+Direction of ADHD’s strongest loci in autism & Part 2, §3 & adhd\_top\_loci\_direction & Figure 3 \\
+Genetic correlation (LD score regression) & Part 2, §4 & ldsc\_rg & Figure 4, Table S16 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S2 Key definitions and glossary}
+\begin{table}[h!]\centering\small\caption{Key definitions and glossary.}
+\begin{tabular}{p{1.86in}p{3.72in}}\toprule
+\textbf{Term} & \textbf{Meaning in this study} \\\midrule
+AuDHD & Community term for a person who is both autistic and has ADHD; not a formal diagnosis. \\
+Comorbidity (co-occurrence) & Two conditions present in the same person. Here: a child ever diagnosed with both autism and ADHD. \\
+Lifetime vs current diagnosis & Lifetime: a doctor has ever told the parent the child has the condition. Current: the child still has it now. \\
+NSCH & National Survey of Children’s Health: an annual US Census Bureau survey in which a parent answers about one randomly chosen child. \\
+Survey weight & How many US children each record represents, adjusting for the chance of selection and for non-response. \\
+Sampling stratum & A group of households sampled separately; resampling within strata copies how the survey was drawn. \\
+Secondary analysis & Analysis of data collected by others; no participants are recruited or contacted. \\
+Odds and odds ratio (OR) & Odds = chance of having ADHD $\div$ chance of not having it. OR = odds with autism $\div$ odds without; 1 means no association. \\
+Log odds ratio & The natural log of the OR; 0 means no association, and its uncertainty is symmetric. \\
+Risk ratio and risk difference & Chance of ADHD with autism divided by, or minus, the chance without autism. \\
+Observed-to-expected ratio (O/E) & Share of children with both diagnoses divided by the share expected if the two were unrelated; 1 means no excess. \\
+Yule’s Q & The OR rescaled to run from $-$1 to 1, with 0 meaning no association. \\
+Bootstrap & Re-drawing the children many times with replacement and recomputing a result, to see how much it varies. \\
+95\% interval & The middle 95\% of the bootstrap results: the range of values consistent with the data. \\
+p-value & The chance of a result at least this extreme if there were truly no association; it does not measure size or importance. \\
+Design effect and effective sample size & How much the survey design widens uncertainty compared with a simple random sample (4.7 here), and the equivalent number of independent children (about 10,800). \\
+Logistic regression and adjusted OR & A model of the chance of ADHD that holds other factors (age, sex, parent education) constant; exp(coefficient) is the adjusted OR. \\
+Negative control & A condition with no expected link (asthma), used to gauge how much of an association reflects reporting rather than biology. \\
+Principal component analysis (PCA) & A method that summarises many related measurements into a few combined dimensions. \\
+GWAS and summary statistics & Genome-wide association study: tests millions of genetic variants for a link to a condition. Summary statistics give one result per variant, with no individual data. \\
+SNP & Single-nucleotide polymorphism: a position in the genome where people commonly differ by one DNA letter. \\
+Locus and lead SNP & A region of the genome linked to a condition, represented by its most significant SNP. \\
+Genome-wide significance & The conventional threshold p < 5$\times$$10^{-8}$, which accounts for testing about a million independent variants. \\
+Clumping & Grouping nearby significant SNPs into one locus so the same signal is not counted twice. \\
+Bonferroni threshold & A significance threshold divided by the number of tests, to limit false positives when many are checked. \\
+Imputation quality (INFO) & How reliably a SNP’s genotype was inferred rather than measured; low values are dropped. \\
+Strand-ambiguous SNP & A SNP whose two alleles (A/T or C/G) look the same on both DNA strands, so it cannot be aligned safely. \\
+Linkage disequilibrium (LD) and LD score & LD: nearby variants inherited together. LD score: how much of its neighbourhood a SNP tags. \\
+SNP heritability (h$^2$) & The share of variation in a condition explained by common SNPs, here on the observed scale. \\
+Genetic correlation (rg) & How much two conditions share common genetic risk, from 0 (none) to 1 (identical). \\
+Cross-trait intercept & The part of the genetic overlap estimate due to the two studies sharing participants rather than genes. \\
+Jackknife & Re-estimating after leaving out one block of the genome at a time, to get standard errors. \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S3 Experiments in brief}
+Each experiment in Table S1 is summarised below: what was done, why, and what it found.
+
+\textbf{1. Groups and prevalence.} Children were placed in four groups and weighted to the US population, to establish how common each condition is before measuring their overlap. Autism affected 4.26\% of US children, ADHD 10.78\% and both 2.02\%; more children had both diagnoses (1,230) than autism alone (1,120).
+
+\textbf{2. Comorbidity effect sizes.} Five effect sizes were computed from the weighted 2$\times$2 table, because each answers a different question about overlap. Children with both were 4.41 times as common as chance would give (4.02 to 4.77); ADHD was 5.19 times as likely with autism (risk difference 38 points); the odds ratio was 8.98 (7.43 to 10.80). This answers RQ1.
+
+\textbf{3. Odds-ratio test.} The classic test (log odds ratio, standard error, z, p) was kept for comparison with the interval approach. It gave z = 23.2 and a p-value so small (about $10^{-119}$) that it is not meaningful, which is why the paper reports intervals (Section S6).
+
+\textbf{4. Current diagnosis.} Lifetime diagnosis includes children who later lost a label, so the odds ratio was recomputed with current diagnosis. It gave 9.18 (7.65 to 11.12), almost the same.
+
+\textbf{5. Adjusted model (Model A).} Age, sex or family education could create a spurious link, so they were held constant in a weighted logistic regression. The adjusted odds ratio was 9.00 (7.32 to 11.32), unchanged from 8.98; ADHD was also more common in older children and less common in girls.
+
+\textbf{6. Replication.} A single survey year could be a fluke, so the analysis was repeated in 2022 and 2023 and in boys and girls. The odds ratio was 7.38 and 10.17 in the two years, and 7.55 in boys and 10.47 in girls: always between about 7 and 10.
+
+\textbf{7. Small random samples.} A tiny p-value can simply reflect a huge sample, so the odds ratio was recomputed in random samples of 200 to 5,000 children. It stayed near 9 at every size and was clear in 99\% of samples of only 500 children, so the result does not depend on the large sample.
+
+\textbf{8. Missing answers.} 571 children had a missing autism or ADHD answer, so the odds ratio was recomputed with those answers coded in the worst ways. It stayed between 7.45 and 9.07.
+
+\textbf{9. External validation.} To check the coding and weighting, the 2022 estimates were compared with published figures. ADHD matched exactly (11.4\% ever, 10.5\% current); autism was 3.7\% at age 8 against 3.2\% from CDC records review, an expected difference between parent report and records.
+
+\textbf{10. Phenotype lookup table.} Nine other diagnoses were compared across the groups, as asked in the course guide. Autism-only children far more often had developmental delay (67\% vs 18\%) and speech disorder (65\% vs 16\%); ADHD-only children more often had depression (21\% vs 7\%). The asthma control was only slightly raised, so these differences are not just reporting.
+
+\textbf{11. Behaviour PCA.} Eight behaviour items were summarised by PCA, the method of the course guide. One general difficulty dimension explained 43.7\% of the variance, and autism-only and ADHD-only children sat close together on it; the items do not cover the features that distinguish the two conditions, so the PCA cannot separate them.
+
+\textbf{12. Matched comparisons.} Each case record was compared with records of the same age, sex, parent education and income, to rule out background differences. Autism-only and ADHD-only children still did not differ on behaviour (0.19, $-$0.07 to 0.50), and children with both scored about 1.4 points higher than either.
+
+\textbf{13. Severity model (Model B).} Among autistic children, the chance of moderate or severe autism was compared with and without ADHD, to see whether ADHD marks severity. It did not: adjusted odds ratio 0.90 (0.65 to 1.37).
+
+\textbf{14. Shared loci.} Genome-wide significant loci for each condition were looked up in the other, to find specific shared genetic indicators. Three of the 26 ADHD loci (chromosomes 5 and 20) were also significant in autism, all in the same direction, and one of the two autism loci appeared in ADHD. This answers RQ2 at the level of individual loci.
+
+\textbf{15. Direction of effects.} Because single loci are a strict test, the direction of ADHD’s 545 strongest signals was checked in autism. 86\% (82\% to 88\%) pointed the same way, against 50\% expected if the conditions were unrelated.
+
+\textbf{16. Genetic correlation.} LD score regression estimated how much common-variant risk the two conditions share across the whole genome. The genetic correlation was 0.44 (0.34 to 0.53): substantial, but far from 1, so autism and ADHD are related but not genetically the same condition. This answers RQ2.
+
+\subsection*{S4 Variable codebook}
+\begin{table}[h!]\centering\small\caption{NSCH variables, codebook labels and recoding.}
+\begin{tabular}{p{1.40in}p{2.14in}p{2.05in}}\toprule
+\textbf{Variable} & \textbf{NSCH codebook label} & \textbf{Coding used here} \\\midrule
+k2q35a / k2q31a & Autism ASD / ADD-ADHD (ever told) & 1 yes = 1, 2 no = 0; refused or skipped set to missing \\
+k2q35b / k2q31b & Autism / ADHD currently & Sensitivity check; ever told “no” counts as no \\
+k2q35c & Autism severity description & 1 mild, 2 moderate, 3 severe; moderate or severe vs mild (Table S13) \\
+k7q82\_r–k7q85\_r & Cares about school; does homework; finishes tasks; stays calm & 1 always to 4 never; used as is \\
+bullied\_r / bully & Bullied by others / bullies others & 1 never to 5 almost every day; used as is \\
+makefriend & Difficulty making or keeping friends & 1 none to 3 a lot; used as is \\
+k7q70\_r & Argues too much & 1 always to 4 never; reversed (5 minus score) \\
+k2q30a, k2q60a, k2q36a, k2q37a, k2q34a, k2q33a, k2q32a, k2q38a, k2q40a & Learning disability, intellectual disability, developmental delay, speech disorder, behaviour problems, anxiety, depression, Tourette syndrome, asthma (ever told) & 1 yes = 1, 2 no = 0 \\
+sc\_age\_years & Age of child in years & Covariate; behaviour items asked at ages 6–17 \\
+sc\_sex & Sex of child & 1 male, 2 female; covariate and stratification \\
+higrade & Highest education among adults & Less than, high school, more than high school; covariate and matching \\
+fpl\_i1 & Family poverty ratio (first implicate) & Bands: <100\%, 100–199\%, 200–399\%, $\geq$400\%; matching \\
+fwc / stratum & Child weight / sampling stratum & All estimates weighted; bootstrap resamples within strata \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S5 Sample flow}
+\begin{table}[h!]\centering\small\caption{How each analysis sample was formed.}
+\begin{tabular}{p{4.28in}p{1.30in}}\toprule
+\textbf{Step} & \textbf{Children} \\\midrule
+NSCH 2024 topical file & 51,375 \\
+Dropped: autism or ADHD answer missing (246 and 377, overlapping) & 571 \\
+Main analysis sample & 50,804 \\
+Replication: NSCH 2022 / 2023 analysis samples & 53,543 / 54,507 \\
+Behaviour PCA: ages 6–17 with all eight items answered & 35,873 \\
+Severity model: currently autistic with a severity rating & 2,213 \\
+Matched comparisons: cases with at least one matched record & 94–100\% of each case group \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S6 p-values versus intervals}
+The paper reports effect sizes with 95\% intervals instead of p-values. For completeness, Table S6 gives both for each main result. The p-values come from the normal approximation, z = estimate / standard error; the intervals come from the stratified bootstrap.
+
+\begin{table}[h!]\centering\small\caption{The main results under each approach.}
+\begin{tabular}{p{2.23in}p{1.77in}p{1.58in}}\toprule
+\textbf{Result} & \textbf{p-value approach} & \textbf{Interval approach (reported)} \\\midrule
+Odds ratio, lifetime diagnosis & z = 23.2; p $\approx$ 6$\times$$10^{-119}$ & 8.98 (7.43–10.80) \\
+Odds ratio, current diagnosis & z = 22.7; p $\approx$ 3$\times$$10^{-114}$ & 9.18 (7.65–11.12) \\
+Observed / expected co-occurrence & – & 4.41 (4.02–4.77) \\
+Genetic correlation & z = 9.0; p $\approx$ 3$\times$$10^{-19}$ & 0.44 (0.34–0.53) \\
+ADHD loci pointing the same way in autism & sign test p $\approx$ 5$\times$$10^{-68}$ & 86\% (82–88\%) \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h!]\centering\small\caption{The same association in 1,000 random samples of each size: the odds ratio stays near 9 while the p-value shrinks with sample size.}
+\begin{tabular}{p{1.30in}p{0.93in}p{1.21in}p{0.93in}p{1.21in}}\toprule
+\textbf{Children in each random sample} & \textbf{Median odds ratio} & \textbf{Middle 95\% of odds ratios} & \textbf{Samples with p < 0.05} & \textbf{Median p-value (Fisher exact)} \\\midrule
+200 & 9.7 & 0.6–206 & 78\% & 4.9$\times$$10^{-3}$ \\
+500 & 9.1 & 1.6–50 & 99\% & 5.3$\times$$10^{-6}$ \\
+1,000 & 9.0 & 2.7–32 & 99.9\% & 6.5$\times$$10^{-11}$ \\
+2,000 & 9.1 & 4.0–22 & 100\% & 1.0$\times$$10^{-20}$ \\
+5,000 & 9.0 & 5.3–16 & 100\% & 4.9$\times$$10^{-49}$ \\
+\bottomrule\end{tabular}\end{table}
+
+Table S6 shows the reasoning in one place. The association itself does not change with sample size: the median odds ratio is 9 whether 200 or 5,000 children are used. The p-value, by contrast, keeps falling as children are added, because it measures how surprising the data would be under no association, not how strong the association is. At the full 50,804 children it reaches values such as $10^{-119}$ that no survey can support: they come from the far tail of the normal approximation, and they ignore the reporting and sampling biases that limit any survey. The interval keeps the information that matters, the size of the effect and how precisely it is known, and it answers the significance question too: an interval that excludes the no-association value is significant at the 5\% level \cite{asa2016}.
+
+\subsection*{S7 Full co-occurrence statistics}
+\begin{table}[h!]\centering\small\caption{Complete statistics for the autism–ADHD odds ratio, NSCH 2024. The bootstrap SE is about twice the textbook SE, a design effect of 4.7 (effective sample about 10,800).}
+\begin{tabular}{p{2.42in}p{1.86in}p{1.30in}}\toprule
+\textbf{Measure} & \textbf{Lifetime (main)} & \textbf{Current (check)} \\\midrule
+Children & 50,804 & 50,714 \\
+Weighted counts a / b / c / d (US children represented) & 1,447,918 / 1,600,794 / 6,262,663 / 62,209,658 & – \\
+Unweighted counts a / b / c / d & 1,230 / 1,120 / 5,459 / 42,995 & 1,141 / 1,085 / 5,138 / 43,350 \\
+Weighted odds ratio (95\% interval) & 8.985 (7.43–10.80) & 9.182 (7.65–11.12) \\
+Log odds ratio (95\% interval) & 2.196 (2.006–2.380) & 2.217 (2.034–2.408) \\
+Bootstrap SE of log OR (2,000 resamples) & 0.0947 & 0.0976 \\
+Unweighted OR; textbook (Woolf) SE of log OR & 8.65; 0.044 & 8.87; 0.045 \\
+Resamples with OR $\leq$ 1 & 0 of 2,000 & 0 of 2,000 \\
+P(ADHD | autism), weighted / unweighted & 0.475 / 0.523 & – \\
+P(autism | ADHD), weighted / unweighted & 0.188 / 0.184 & – \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h!]\centering\small\caption{Worst-case codings for missing autism or ADHD answers.}
+\begin{tabular}{p{4.09in}p{1.49in}}\toprule
+\textbf{Coding of the 571 children with a missing answer} & \textbf{Weighted OR} \\\midrule
+Dropped (main analysis) & 8.98 \\
+Missing set to no for both & 9.07 \\
+Missing set to yes for both & 7.70 \\
+Missing autism yes, ADHD no (weakens the link) & 7.45 \\
+Missing autism no, ADHD yes (weakens the link) & 8.12 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h!]\centering\small\caption{Check of coding and weighting against published figures.}
+\begin{tabular}{p{2.23in}p{0.93in}p{1.12in}p{1.77in}}\toprule
+\textbf{Measure (NSCH 2022)} & \textbf{This study} & \textbf{Published} & \textbf{Source} \\\midrule
+ADHD ever diagnosed, ages 3–17 & 11.4\% & 11.4\% & Danielson et al. \cite{danielson2024} \\
+ADHD current, ages 3–17 & 10.5\% & 10.5\% & Danielson et al. \cite{danielson2024} \\
+Autism ever diagnosed, age 8 & 3.7\% & 3.2\% (1 in 31) & Shaw et al. \cite{shaw2025}, records review \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S8 Survey analyses outside the paper’s two questions}
+These analyses follow the course guide but fall outside the paper’s two questions, so they are reported here rather than in the main text.
+
+\begin{table}[h!]\centering\small\caption{Phenotype association lookup table: weighted \% with each other diagnosis; odds ratio against Neither with 95\% bootstrap interval.}
+\begin{tabular}{p{1.40in}p{0.65in}p{1.21in}p{1.21in}p{1.21in}}\toprule
+\textbf{Condition} & \textbf{Neither \%} & \textbf{ADHD only} & \textbf{Autism only} & \textbf{Both} \\\midrule
+Learning disability & 3.0 & 32.1; 15.1 (13.2–17.8) & 47.3; 28.6 (23.6–36.7) & 62.2; 52.5 (38.7–69.6) \\
+Intellectual disability & 0.4 & 2.5; 5.9 (3.8–9.3) & 15.0; 41.2 (29.7–58.6) & 19.3; 55.9 (35.3–92.8) \\
+Developmental delay & 3.4 & 17.6; 6.1 (5.3–7.3) & 66.8; 57.7 (46.0–75.5) & 59.4; 42.0 (31.7–58.4) \\
+Speech disorder & 6.0 & 16.4; 3.1 (2.6–3.6) & 65.0; 29.2 (23.7–39.1) & 54.9; 19.1 (15.1–24.8) \\
+Behaviour problems & 2.9 & 43.0; 25.6 (22.2–30.6) & 38.2; 21.0 (16.8–25.8) & 64.9; 62.7 (47.0–87.5) \\
+Anxiety & 6.8 & 41.8; 9.9 (8.8–11.6) & 27.4; 5.2 (3.9–6.9) & 54.9; 16.7 (12.7–23.7) \\
+Depression & 2.5 & 20.7; 10.1 (8.7–12.1) & 6.6; 2.7 (2.0–3.9) & 22.6; 11.3 (8.4–14.1) \\
+Tourette syndrome & 0.1 & 1.0; 11.3 (6.5–18.6) & 0.6; 6.2 (1.8–16.1) & 2.7; 30.2 (15.1–60.8) \\
+Asthma (negative control) & 8.8 & 18.0; 2.3 (1.9–2.6) & 12.7; 1.5 (1.1–2.1) & 20.7; 2.7 (2.2–3.6) \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[h!]\centering\includegraphics[width=6.00in]{figures/fig_phenotype_profile.png}\caption{Share of each group with each co-occurring diagnosis (weighted). Autism-only children more often carry developmental delay, speech disorder and intellectual disability; ADHD-only children more often carry depression.}\end{figure}
+
+Asthma has no expected link to either condition, so its small excess (odds ratios 1.5 to 2.7) shows how much of each odds ratio reflects general reporting or contact with health services; the neurodevelopmental odds ratios (3 to 58) are an order of magnitude larger.
+
+\begin{table}[h!]\centering\small\caption{PCA loadings of the eight behaviour items (35,873 children aged 6 to 17). PC3 to PC8 explain 10.3, 9.1, 7.1, 5.8, 5.0 and 3.9\%.}
+\begin{tabular}{p{3.16in}p{0.93in}p{0.93in}}\toprule
+\textbf{Behaviour item (higher = more difficulty)} & \textbf{PC1} & \textbf{PC2} \\\midrule
+Cares about doing well in school & 0.39 & $-$0.40 \\
+Does all required homework & 0.39 & $-$0.38 \\
+Works to finish tasks started & 0.40 & $-$0.29 \\
+Stays calm when challenged & 0.39 & $-$0.03 \\
+Bullied by others & 0.32 & 0.53 \\
+Bullies others & 0.29 & 0.48 \\
+Difficulty making friends & 0.33 & 0.24 \\
+Argues too much (reversed) & 0.29 & 0.18 \\
+Variance explained & 43.7\% & 14.9\% \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[h!]\centering\includegraphics[width=4.30in]{figures/fig_pca_centroids.png}\caption{Group centres on PC1 and PC2: Neither $-$0.43 / 0.01; ADHD only 1.49 / $-$0.12; Autism only 1.71 / 0.01; Both 2.93 / 0.35.}\end{figure}
+
+PC1 is a general difficulty dimension (all loadings positive) and PC2 contrasts peer problems with school effort. Autism-only and ADHD-only children sit 0.22 apart on PC1, and children with both sit further along the same line. Without reversing “argues too much”, the variance and group centres are identical and only that loading changes sign.
+
+\begin{table}[h!]\centering\small\caption{Matched-control comparisons: each case record compared with records in the same age, sex, parent-education and poverty cell; PC scores in standard units, diagnoses in percentage points.}
+\begin{tabular}{p{1.63in}p{1.21in}p{1.35in}p{1.02in}p{0.88in}}\toprule
+\textbf{Comparison} & \textbf{PC1 (difficulty)} & \textbf{PC2 (peer vs school)} & \textbf{Learning disability} & \textbf{Anxiety} \\\midrule
+ADHD only vs Neither & 1.91 (1.79, 2.02) & $-$0.10 ($-$0.17, $-$0.03) & +28 (26, 31) & +32 (30, 35) \\
+Autism only vs Neither & 2.18 (1.96, 2.38) & 0.01 ($-$0.20, 0.19) & +42 (35, 49) & +23 (19, 29) \\
+Both vs Neither & 3.28 (2.82, 3.66) & 0.49 (0.26, 0.75) & +58 (51, 63) & +48 (39, 55) \\
+Both vs ADHD only & 1.47 (1.13, 2.08) & 0.55 (0.33, 0.77) & +30 (21, 39) & +19 (12, 25) \\
+Both vs Autism only & 1.43 (0.85, 1.88) & 0.46 (0.08, 0.78) & +16 (4, 24) & +24 (14, 31) \\
+Autism only vs ADHD only & 0.19 ($-$0.07, 0.50) & $-$0.08 ($-$0.36, 0.21) & +16 (6, 23) & $-$5 ($-$12, 1) \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h!]\centering\small\caption{Is ADHD a marker of more severe autism? Weighted logistic regression adjusted for age, sex and parent education.}
+\begin{tabular}{p{1.49in}p{0.93in}p{1.77in}p{1.67in}}\toprule
+\textbf{Group} & \textbf{Children} & \textbf{Weighted \% moderate or severe} & \textbf{Adjusted OR (95\% interval)} \\\midrule
+Autism, no ADHD & 1,048 & 56.2 & reference \\
+Autism and ADHD & 1,165 & 49.0 & 0.90 (0.65–1.37) \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S9 Genetic results}
+\begin{table}[h!]\centering\small\caption{Loci with p < $10^{-5}$ in both ADHD and autism (lead SNP per 500 kb window). GWAS p-values follow the field’s convention for defining loci; they are not tests of the paper’s questions.}
+\begin{tabular}{p{1.49in}p{1.21in}p{1.02in}p{1.02in}p{0.93in}}\toprule
+\textbf{Locus (chr, SNP)} & \textbf{Position (hg19)} & \textbf{ADHD p} & \textbf{Autism p} & \textbf{Same direction} \\\midrule
+chr5 rs4916723 & 87,854,395 & 9.5$\times$$10^{-15}$ & 1.9$\times$$10^{-6}$ & Yes \\
+chr5 rs416223 & 103,991,476 & 1.2$\times$$10^{-12}$ & 3.8$\times$$10^{-7}$ & Yes \\
+chr20 rs6082363 & 21,250,843 & 4.4$\times$$10^{-12}$ & 4.3$\times$$10^{-8}$ & Yes \\
+chr11 rs4609618 & 128,818,792 & 4.9$\times$$10^{-7}$ & 9.3$\times$$10^{-6}$ & Yes \\
+chr1 rs2391769 & 96,978,961 & 5.7$\times$$10^{-7}$ & 1.1$\times$$10^{-7}$ & Yes \\
+chr5 rs2635182 & 92,255,166 & 8.4$\times$$10^{-6}$ & 1.9$\times$$10^{-6}$ & Yes \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h!]\centering\small\caption{Full output of the cross-trait LD score regression.}
+\begin{tabular}{p{3.35in}p{2.23in}}\toprule
+\textbf{LD score regression output} & \textbf{Estimate (SE)} \\\midrule
+SNPs in regression (HapMap3) & 1,037,661 \\
+SNP heritability, ADHD (observed scale) & 0.092 (0.005) \\
+SNP heritability, autism (observed scale) & 0.194 (0.017) \\
+Genetic covariance & 0.058 (0.007) \\
+Genetic correlation rg (95\% interval) & 0.437 (0.049); 0.34–0.53 \\
+Intercept, ADHD / autism & 1.041 (0.011) / 1.009 (0.010) \\
+Cross-trait intercept & 0.267 (0.008) \\
+\bottomrule\end{tabular}\end{table}
+
+Of the 26 genome-wide significant ADHD loci, 23 pointed the same way in autism at the lead SNP and 3 reached the Bonferroni threshold (p < 0.0018). Of the two autism loci, chr20 rs910805 also reached significance in ADHD; chr8 rs4841432 did not. With these filters, 26 of the 27 published ADHD loci and 2 of the 5 published autism loci are recovered; the 2017 autism file and the INFO and strand filters explain the difference.
+
+\subsection*{S10 Analytic choices and alternatives considered}
+Table S16 lists each analytic choice, the main alternative to it, and why the choice was made.
+
+\begin{table}[h!]\centering\small\caption{Analytic choices, the main alternative for each, and the reason for the choice.}
+\begin{tabular}{p{1.49in}p{1.40in}p{2.70in}}\toprule
+\textbf{Choice made} & \textbf{Alternative} & \textbf{Why the choice was made} \\\midrule
+Lifetime diagnosis (“ever told”) & Current diagnosis & The question is who has ever carried both labels; current drops children who lost a label. Current gives 9.18 vs 8.98 (Supplementary Table S7). \\
+Effect sizes with 95\% intervals & p-values & With 50,804 children p-values are vanishingly small for any real association, their extreme tail is unreliable, and they cannot detect bias; intervals show size and precision \cite{asa2016}. \\
+Observed/expected ratio, risk ratio and odds ratio together & Odds ratio alone & Each answers a different question: excess co-occurrence, ADHD risk given autism, and a symmetric association; reporting all avoids relying on one scale. \\
+Stratified bootstrap & Textbook (Woolf) formula & The formula assumes a simple random sample and ignores weights; the bootstrap respects the weights and strata, giving intervals about twice as wide. \\
+Two sampling strata & Full state-by-stratum design & Python has no standard survey-design package; the simplification may make intervals slightly narrow, which is listed as a limitation. \\
+Refused or skipped answers set to missing & Counted as no & A refusal is not a no; counting it as no would bias prevalence down. Only 1.1\% were dropped. \\
+Adjusting for age, sex and parent education & More covariates (race, income) & These are the standard demographic confounders planned at the outset; income is used in the supplementary matched design. \\
+No PCA in the main analysis & PCA of behaviour items or genetic data & Neither question needs dimensionality reduction; the behaviour items cannot separate the conditions (Section 5). A PCA is reported in Supplementary Section S8. \\
+No t-SNE or neural networks & Non-linear or deep models & The questions are about association and shared risk, not prediction; simple, interpretable methods were preferred, as advised. \\
+Public GWAS summary statistics & Individual genotypes (All of Us) & Summary statistics are public and large; All of Us data cannot leave its Workbench and are listed as future work. \\
+Distance-based clumping (500 kb) & LD-based clumping & No LD reference panel was used for clumping; distance clumping is simpler and conservative for counting loci. \\
+Bonferroni threshold for lookups & p < 0.05 & Several loci are tested, so the threshold is corrected for the number checked (0.05/28 = 0.0018). \\
+Own LD score regression code & Official ldsc software & The original package targets Python 2; the estimate (0.44) agrees with the published 0.36 and is listed for confirmation. \\
+Two disorders only & Adding dyslexia and dysgraphia & Public GWAS and survey items for these are limited, so they were left out of this study. \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S11 Reproducibility}
+All code, saved result tables and figures are in a public repository (\href{https://github.com/dhairyab0069/biot5976}{github.com/dhairyab0069/biot5976}). The raw inputs are public but cannot be re-posted, so a script downloads them. Every bootstrap uses a fixed seed, so a rerun gives the same numbers.
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Get the data.} scripts/get\_data.sh downloads the NSCH 2022–2024 topical files, the two GWAS summary statistics and the LD reference (about 600 MB).
+\item \textbf{Rerun everything.} scripts/run\_all.sh executes the two notebooks, rerunning every experiment in Table S1 and every figure in about 30 minutes on a laptop; the notebooks can also be opened and run in Jupyter.
+\item \textbf{Software.} Python 3.14 with numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.10.0, statsmodels 0.15.0, matplotlib 3.11.2.
+\item \textbf{Sources.} NSCH files from the US Census Bureau; ADHD GWAS (figshare 10.6084/m9.figshare.22564390); autism GWAS (figshare 10.6084/m9.figshare.14671989); LD scores and HapMap3 SNP list (Zenodo records 8182036 and 7773502).
+\end{itemize}
+\begin{thebibliography}{99}
+\bibitem{asa2016} Wasserstein, R. L. \& Lazar, N. A. (2016). The ASA statement on p-values: context, process, and purpose. The American Statistician 70, 129–133. \href{https://doi.org/10.1080/00031305.2016.1154108}{doi:10.1080/00031305.2016.1154108}
+\bibitem{danielson2024} Danielson, M. L. et al. (2024). ADHD prevalence among U.S. children and adolescents in 2022: diagnosis, severity, co-occurring disorders, and treatment. Journal of Clinical Child \& Adolescent Psychology 53, 343–360. \href{https://doi.org/10.1080/15374416.2024.2335625}{doi:10.1080/15374416.2024.2335625}
+\bibitem{shaw2025} Shaw, K. A. et al. (2025). Prevalence and early identification of autism spectrum disorder among children aged 4 and 8 years — Autism and Developmental Disabilities Monitoring Network, 16 sites, United States, 2022. MMWR Surveillance Summaries 74(2), 1–22. \href{https://doi.org/10.15585/mmwr.ss7402a1}{doi:10.15585/mmwr.ss7402a1}
+\end{thebibliography}
+
+\end{document}

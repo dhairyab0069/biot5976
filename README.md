@@ -26,6 +26,8 @@ results/
   survey/                      Part 1 tables (csv) and figures (png)
   genetics/                    Part 2 tables (tsv) and figures (png), with a README on the method
   variant_sets/                per-condition variant and gene sets from the planning stage, with a README
+paper/                         final report, supplementary material and slides (Word/PowerPoint and PDF)
+  latex/                       LaTeX source of the report and supplement, with figures
 scripts/
   get_data.sh                  download the public data
   run_all.sh                   execute both notebooks
