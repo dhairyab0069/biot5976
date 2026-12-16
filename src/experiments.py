@@ -5,11 +5,11 @@ from processing import (group_table, prevalence_table, weighted_or, unweighted_o
                         strat_boot, conditional_probs, wmean)
 
 
-def week1(base):
+def groups(base):
     return group_table(base)
 
 
-def week2(base, B=400):
+def prevalence_and_odds(base, B=400):
     prev = prevalence_table(base, B=B)
     o = weighted_or(base)
     lo, hi = strat_boot(base, weighted_or, B=B)		# same bootstrap as the prevalences instead of a new method, so the intervals compare fairly
@@ -68,17 +68,17 @@ ITEMS = {		# the eight behaviour items, with codebook wording, so tables read in
 REVERSE = {"k7q70_r": 5}		# only "argues too much" runs the other way (1 = always argues), so 5 minus the score makes high mean worse like the rest
 
 
-def week3_sample(base):
+def pca_sample(base):
     s = base[(base.sc_age_years >= 6) & (base.sc_age_years <= 17)].dropna(subset=list(ITEMS)).copy()		# ages 6 to 17 because the items are only asked of school-age children; complete answers instead of filling gaps, since PCA cannot use missing values
     for c, top in REVERSE.items():
         s[c] = top - s[c]
     return s.reset_index(drop=True)
 
 
-def week3(base):
+def behaviour_pca(base):
     from sklearn.decomposition import PCA
     from sklearn.preprocessing import StandardScaler
-    s = week3_sample(base)
+    s = pca_sample(base)
     X = StandardScaler().fit_transform(s[list(ITEMS)])		# standardise instead of raw scores, because the items use 3, 4 and 5 point scales
     pca = PCA().fit(X)		# PCA never sees the diagnoses, so any group split it shows comes from the behaviour answers alone
     scores = pca.transform(X)[:, :2]
@@ -94,10 +94,10 @@ def week3(base):
     return s, sample, var, load, cent, recode
 
 
-def week3_no_reverse_check(base):		# test the guide's warning with data: does skipping the reversal change the PCA?
+def pca_no_reverse_check(base):		# test the guide's warning with data: does skipping the reversal change the PCA?
     from sklearn.decomposition import PCA
     from sklearn.preprocessing import StandardScaler
-    s = week3_sample(base)
+    s = pca_sample(base)
     s["k7q70_r"] = 5 - s["k7q70_r"]		# undo the reversal
     pca = PCA(n_components=2).fit(StandardScaler().fit_transform(s[list(ITEMS)]))
     return pd.Series({"PC1 variance %": round(100 * pca.explained_variance_ratio_[0], 1),
@@ -128,7 +128,7 @@ def model_a(base, B=200):		# Model A: does the autism to ADHD link survive adjus
     d = add_covars(base).dropna(subset=COVARS).reset_index(drop=True)
     est = np.exp(wlogit(d, "ADHD", ["ASD"] + COVARS))
     from processing import strat_boot_values
-    boot = np.exp(strat_boot_values(d, lambda x: wlogit(x, "ADHD", ["ASD"] + COVARS).values, B=B))		# same stratified bootstrap as week 2, so the intervals respect the survey design in the same way
+    boot = np.exp(strat_boot_values(d, lambda x: wlogit(x, "ADHD", ["ASD"] + COVARS).values, B=B))		# same stratified bootstrap as the prevalence step, so the intervals respect the survey design in the same way
     lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
     names = {"const": "intercept", "ASD": "autism (ever told)", "age": "age (per year)", "female": "female vs male",
              "edu_hs": "parent: high school vs less", "edu_more": "parent: more than high school vs less"}

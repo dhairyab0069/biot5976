@@ -3,12 +3,12 @@
 Dhairya Bhatia, BIOT 5976 directed study
 
 ## What this is
-Part 2 of the study (`part2_genetics.ipynb` at the top of the repository): which genome positions (loci) carry risk signal in both ADHD and autism, and how much genetic risk the two share, using only public GWAS summary statistics.
+Part 2 of the study (`notebooks/02_genetic_overlap.ipynb`): which genome positions (loci) carry risk signal in both ADHD and autism, and how much genetic risk the two share, using only public GWAS summary statistics.
 
 ## Data sources (public, hg19)
 - ADHD: Demontis et al. 2023, Nat Genet (iPSYCH + deCODE + PGC; 38,691 cases, 186,843 controls). https://doi.org/10.6084/m9.figshare.22564390
 - Autism: Grove et al. 2019, Nat Genet (iPSYCH + PGC; 18,381 cases, 27,969 controls; November 2017 release). https://doi.org/10.6084/m9.figshare.14671989
-- The raw files may not be re-posted, so they are not in this folder. `get_data.sh` downloads them into `shared_loci/data/`.
+- The raw files may not be re-posted, so they are not in this folder. `scripts/get_data.sh` downloads them into `data/gwas/`.
 
 ## Method
 1. Keep SNPs with imputation INFO above 0.8, present in both studies.
@@ -29,11 +29,11 @@ Part 2 of the study (`part2_genetics.ipynb` at the top of the repository): which
 - Loci are found by distance, not by linkage disequilibrium, because no LD reference panel was used.
 - These are positions on the genome, not causal variants or genes.
 
-Files in `results/`: `adhd_loci_in_autism.tsv`, `autism_loci_in_adhd.tsv`, `loci_suggestive_in_both.tsv`, `adhd_top_loci_direction.tsv`, `fig_effect_direction.png`.
+Files in this folder: `adhd_loci_in_autism.tsv`, `autism_loci_in_adhd.tsv`, `loci_suggestive_in_both.tsv`, `adhd_top_loci_direction.tsv`, `fig_effect_direction.png`.
 
 ## Genetic correlation
 Section 4 of Part 2 estimates the ADHD-autism genetic correlation by cross-trait LD score regression (Bulik-Sullivan et al. 2015): HapMap3 SNPs with INFO above 0.9, the 1000 Genomes European LD scores as reference and weights, two-step weights and a 200-block jackknife.
 
-- Result: rg = 0.44 (95% interval 0.34 to 0.53) over 1,037,661 SNPs. Observed-scale SNP heritability 0.09 (ADHD) and 0.19 (autism). Files: `results/ldsc_rg.tsv`, `results/fig_rg_scale.png`.
+- Result: rg = 0.44 (95% interval 0.34 to 0.53) over 1,037,661 SNPs. Observed-scale SNP heritability 0.09 (ADHD) and 0.19 (autism). Files: `ldsc_rg.tsv`, `fig_rg_scale.png`.
 - The cross-trait intercept is 0.27, which is expected from the shared iPSYCH samples. LD score regression separates that overlap from genetic covariance, which the 86% sign-agreement figure above cannot.
 - The published estimate with an earlier ADHD GWAS is 0.36 (Grove et al. 2019). This is a compact re-implementation, not the official `ldsc` package.

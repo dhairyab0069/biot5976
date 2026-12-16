@@ -39,7 +39,7 @@ def unweighted_or(d, a="ASD", b="ADHD"):		# kept only to show how much the weigh
 
 def group_table(base):
     n = base.group.value_counts().reindex(["Neither", "ADHD only", "Both", "Autism only"])		# fixed order instead of by size, so the table reads the same every run
-    return pd.DataFrame({"children": n, "share %": (100 * n / n.sum()).round(1)})		# raw counts instead of weighted, because week 1 asks how many children are in the sample
+    return pd.DataFrame({"children": n, "share %": (100 * n / n.sum()).round(1)})		# raw counts instead of weighted, because the group step asks how many children are in the sample
 
 
 def prevalence_table(base, B=400):

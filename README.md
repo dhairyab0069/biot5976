@@ -9,24 +9,30 @@ This repository is the research compendium for the directed study. It holds the 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt      # tested with Python 3.14
-./get_data.sh                        # downloads the public NSCH files, GWAS summary statistics and LD scores (about 600 MB)
-./run_all.sh                         # about 30 minutes; executes both notebooks and writes every table and figure to nsch/results and shared_loci/results
+scripts/get_data.sh                  # downloads the public NSCH files, GWAS summary statistics and LD scores (about 600 MB)
+scripts/run_all.sh                   # about 30 minutes; executes both notebooks and writes every table and figure to results/
 ```
 
-Or open the notebooks in Jupyter and run them from top to bottom. They are saved with their outputs, so the results can be read on GitHub without running anything. Random seeds are fixed, so a rerun gives the same numbers. The raw files are public but their terms do not allow re-posting, so `get_data.sh` fetches them instead of keeping them in git.
+Or open the notebooks in Jupyter and run them from top to bottom. They are saved with their outputs, so the results can be read on GitHub without running anything. Random seeds are fixed, so a rerun gives the same numbers. The raw files are public but their terms do not allow re-posting, so `scripts/get_data.sh` fetches them into `data/` instead of keeping them in git.
 
 ## What is in the folder
 
 ```
-part1_overlap.ipynb  Part 1, RQ1: do autism and ADHD overlap, and by how much? (NSCH survey records)
-part2_genetics.ipynb Part 2, RQ2: are there genetic indicators of the overlap? (public GWAS)
-nsch/pipeline/       helper modules imported by Part 1
-  cleaning.py          load the survey files, recode autism and ADHD, build the four groups
-  processing.py        weighted means, weighted odds ratio, stratified bootstrap
-  experiments.py       the analyses
-  plots.py             the figures
-nsch/results/        one csv per table, plus the png figures
-shared_loci/results/ the genetic tables and figures
+notebooks/
+  01_survey_comorbidity.ipynb  Part 1, RQ1: do autism and ADHD overlap, and by how much? (NSCH survey records)
+  02_genetic_overlap.ipynb     Part 2, RQ2: are there genetic indicators of the overlap? (public GWAS)
+src/                           helper modules imported by Part 1
+  cleaning.py                    load the survey files, recode autism and ADHD, build the four groups
+  processing.py                  weighted means, weighted odds ratio, stratified bootstrap
+  experiments.py                 the analyses
+  plots.py                       the figures
+data/                          downloaded inputs, not kept in git (nsch/, gwas/)
+results/
+  survey/                      Part 1 tables (csv) and figures (png)
+  genetics/                    Part 2 tables (tsv) and figures (png), with a README on the method
+scripts/
+  get_data.sh                  download the public data
+  run_all.sh                   execute both notebooks
 ```
 
 ## Data
@@ -42,18 +48,18 @@ Survey (NSCH 2024, 50,804 children after dropping 571 with a missing autism or A
 
 | Result | Value | File |
 |---|---|---|
-| Four groups | Neither 42,995, ADHD only 5,459, Autism only 1,120, Both 1,230 | `week1_groups.csv` |
-| Weighted prevalence | autism 4.26%, ADHD 10.78%, both 2.02% | `week2_prevalence.csv` |
+| Four groups | Neither 42,995, ADHD only 5,459, Autism only 1,120, Both 1,230 | `groups.csv` |
+| Weighted prevalence | autism 4.26%, ADHD 10.78%, both 2.02% | `prevalence.csv` |
 | Co-occurrence vs chance (observed / expected) | 4.41 (95% interval 4.02 to 4.77) | `comorbidity_measures.csv` |
 | Weighted odds ratio for ADHD given autism | 8.98 (95% interval 7.43 to 10.80) | `comorbidity_measures.csv` |
 | Odds ratio in random samples of 500 children | median 9.1, clear in 99% of samples | `comorbidity_subsamples.csv` |
-| Check against CDC (2022, ages 3 to 17) | ADHD ever 11.4% and current 10.5%, both equal to the published figures | `ext_cdc_check.csv` |
-| Behaviour PCA (35,873 children aged 6 to 17) | PC1 43.7%, PC2 14.9%; autism only and ADHD only 0.22 apart on PC1 | `week3_*.csv` |
-| Phenotype lookup table | autism only: developmental delay 67%, speech disorder 65%; ADHD only: 18% and 16% | `ext_phenotype_table.csv` |
-| Matched design, autism only vs ADHD only | PC1 difference 0.19 (-0.07 to 0.50) | `ext_matched_design.csv` |
-| Model A, adjusted odds ratio | 9.00 (7.32 to 11.32) | `week4_model_a.csv` |
-| Model B, ADHD and autism severity | 0.90 (0.65 to 1.37) | `week4_model_b.csv` |
-| Replication | 2022: 7.38, 2023: 10.17; boys 7.55, girls 10.47 | `week4_replication.csv`, `week4_by_sex.csv` |
+| Check against CDC (2022, ages 3 to 17) | ADHD ever 11.4% and current 10.5%, both equal to the published figures | `cdc_check.csv` |
+| Behaviour PCA (35,873 children aged 6 to 17) | PC1 43.7%, PC2 14.9%; autism only and ADHD only 0.22 apart on PC1 | `pca_*.csv` |
+| Phenotype lookup table | autism only: developmental delay 67%, speech disorder 65%; ADHD only: 18% and 16% | `phenotype_table.csv` |
+| Matched design, autism only vs ADHD only | PC1 difference 0.19 (-0.07 to 0.50) | `matched_design.csv` |
+| Model A, adjusted odds ratio | 9.00 (7.32 to 11.32) | `model_a_adjusted.csv` |
+| Model B, ADHD and autism severity | 0.90 (0.65 to 1.37) | `model_b_severity.csv` |
+| Replication | 2022: 7.38, 2023: 10.17; boys 7.55, girls 10.47 | `replication_by_year.csv`, `odds_ratio_by_sex.csv` |
 
 Genetics:
 

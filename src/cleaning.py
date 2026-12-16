@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA = Path(__file__).resolve().parent.parent / "data" / "nsch_2024e_topical.dta"		# recode in code instead of editing the file, so every step can be rerun and checked
+DATA = Path(__file__).resolve().parent.parent / "data" / "nsch" / "nsch_2024e_topical.dta"		# recode in code instead of editing the file, so every step can be rerun and checked
 YES_NO = {1: 1, 2: 0}		# 1/2 become 1/0 and other codes are dropped instead of counted as no, because refused or skipped is not a no
 
 
