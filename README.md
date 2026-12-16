@@ -21,19 +21,19 @@ Random seeds are fixed, so a rerun gives the same numbers. The raw files are pub
 nsch/pipeline/       survey analysis
   cleaning.py          load the 2024 file, recode autism and ADHD, build the four groups
   processing.py        weighted means, weighted odds ratio, stratified bootstrap
-  experiments.py       every analysis (weeks 1 to 4 and the extensions)
+  experiments.py       the analyses called by the scripts below
   plots.py             the figures
-  main.py              weeks 1 to 3: groups, prevalence, odds ratio and test, behaviour PCA
+  main.py              groups, prevalence, odds ratio, behaviour PCA
   week4.py             Model A, Model B, replication in 2022 and 2023, odds ratio by sex
   extensions.py        phenotype association lookup table, matched-control design, CDC check
+  comorbidity.py       effect sizes with bootstrap intervals, small-sample check, missing-data bounds
+  figures.py           the Euler diagram of the overlap
 nsch/results/        one csv per table, plus the png figures
 shared_loci/         public GWAS analysis
   shared_loci.py       shared genome-wide significant loci (see shared_loci/README.md)
   ldsc_rg.py           genetic correlation by LD score regression
-  results/             the saved tables
-gene_lists/          per-disorder variant and gene sets used by the notebooks
-notebooks/           All of Us Researcher Workbench notebooks (code only, outputs cleared)
-aou_workbench/       setup script for the Workbench (public expression data only)
+  plot_genetics.py     the effect-direction and genetic-correlation figures
+  results/             the saved tables and figures
 ```
 
 ## Data
@@ -51,7 +51,9 @@ Survey (NSCH 2024, 50,804 children after dropping 571 with a missing autism or A
 |---|---|---|
 | Four groups | Neither 42,995, ADHD only 5,459, Autism only 1,120, Both 1,230 | `week1_groups.csv` |
 | Weighted prevalence | autism 4.26%, ADHD 10.78%, both 2.02% | `week2_prevalence.csv` |
-| Weighted odds ratio for ADHD given autism | 8.98 (7.43 to 10.80), z = 23.2, p < 0.0001 | `week2_odds_ratio_test.csv` |
+| Co-occurrence vs chance (observed / expected) | 4.41 (95% interval 4.02 to 4.77) | `comorbidity_measures.csv` |
+| Weighted odds ratio for ADHD given autism | 8.98 (95% interval 7.43 to 10.80) | `comorbidity_measures.csv` |
+| Odds ratio in random samples of 500 children | median 9.1, clear in 99% of samples | `comorbidity_subsamples.csv` |
 | Check against CDC (2022, ages 3 to 17) | ADHD ever 11.4% and current 10.5%, both equal to the published figures | `ext_cdc_check.csv` |
 | Behaviour PCA (35,873 children aged 6 to 17) | PC1 43.7%, PC2 14.9%; autism only and ADHD only 0.22 apart on PC1 | `week3_*.csv` |
 | Phenotype lookup table | autism only: developmental delay 67%, speech disorder 65%; ADHD only: 18% and 16% | `ext_phenotype_table.csv` |
@@ -65,7 +67,8 @@ Genetics:
 | Result | Value | File |
 |---|---|---|
 | ADHD loci also significant in autism | 3 of 26, all in the same direction | `adhd_loci_in_autism.tsv` |
-| Genetic correlation (LD score regression) | rg = 0.44 (SE 0.05), cross-trait intercept 0.27 | `ldsc_rg.tsv` |
+| ADHD top loci pointing the same way in autism | 86% of 545 (82% to 88%) | `adhd_top_loci_direction.tsv` |
+| Genetic correlation (LD score regression) | rg = 0.44 (0.34 to 0.53), cross-trait intercept 0.27 | `ldsc_rg.tsv` |
 
 ## What did not work, or needs a caveat
 
@@ -73,7 +76,6 @@ Genetics:
 - The bootstrap resamples within the two sampling strata, not the full state-by-stratum design, so the intervals may be slightly narrow.
 - The asthma negative control is also raised (odds ratios 1.5 to 2.7), so part of every phenotype odds ratio reflects general reporting.
 - `ldsc_rg.py` is a compact re-implementation of cross-trait LD score regression, not the official `ldsc` package. Its estimate (0.44) agrees with the published 0.36 from an earlier ADHD GWAS. The two GWAS share iPSYCH participants, which the cross-trait intercept absorbs.
-- The All of Us notebooks only run inside the Researcher Workbench and are not part of `run_all.sh`. No participant-level data or outputs are in this repository.
 
 ## Sources
 

@@ -3,7 +3,7 @@
 Dhairya Bhatia, BIOT 5976 directed study
 
 ## What this is
-A script that finds which genome positions (loci) carry risk signal in both ADHD and autism, using only public GWAS summary statistics. It uses no All of Us data.
+A script that finds which genome positions (loci) carry risk signal in both ADHD and autism, using only public GWAS summary statistics.
 
 ## Data sources (public, hg19)
 - ADHD: Demontis et al. 2023, Nat Genet (iPSYCH + deCODE + PGC; 38,691 cases, 186,843 controls). https://doi.org/10.6084/m9.figshare.22564390
