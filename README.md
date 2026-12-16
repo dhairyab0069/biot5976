@@ -2,7 +2,7 @@
 
 Dhairya Bhatia, Fall 2026. Supervisor: Prof. Sudhakaran Prabakaran.
 
-This repository is the research compendium for the directed study. It holds every script behind the final report, the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
+This repository is the research compendium for the directed study. It holds the two notebooks behind the final report, the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
 
 ## Rerun everything
 
@@ -10,30 +10,23 @@ This repository is the research compendium for the directed study. It holds ever
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt      # tested with Python 3.14
 ./get_data.sh                        # downloads the public NSCH files, GWAS summary statistics and LD scores (about 600 MB)
-./run_all.sh                         # about 30 minutes; writes every table and figure to nsch/results and shared_loci/results
+./run_all.sh                         # about 30 minutes; executes both notebooks and writes every table and figure to nsch/results and shared_loci/results
 ```
 
-Random seeds are fixed, so a rerun gives the same numbers. The raw files are public but their terms do not allow re-posting, so `get_data.sh` fetches them instead of keeping them in git.
+Or open the notebooks in Jupyter and run them from top to bottom. They are saved with their outputs, so the results can be read on GitHub without running anything. Random seeds are fixed, so a rerun gives the same numbers. The raw files are public but their terms do not allow re-posting, so `get_data.sh` fetches them instead of keeping them in git.
 
 ## What is in the folder
 
 ```
-nsch/pipeline/       survey analysis
-  cleaning.py          load the 2024 file, recode autism and ADHD, build the four groups
+part1_overlap.ipynb  Part 1, RQ1: do autism and ADHD overlap, and by how much? (NSCH survey records)
+part2_genetics.ipynb Part 2, RQ2: are there genetic indicators of the overlap? (public GWAS)
+nsch/pipeline/       helper modules imported by Part 1
+  cleaning.py          load the survey files, recode autism and ADHD, build the four groups
   processing.py        weighted means, weighted odds ratio, stratified bootstrap
-  experiments.py       the analyses called by the scripts below
+  experiments.py       the analyses
   plots.py             the figures
-  main.py              groups, prevalence, odds ratio, behaviour PCA
-  week4.py             Model A, Model B, replication in 2022 and 2023, odds ratio by sex
-  extensions.py        phenotype association lookup table, matched-control design, CDC check
-  comorbidity.py       effect sizes with bootstrap intervals, small-sample check, missing-data bounds
-  figures.py           the Euler diagram of the overlap
 nsch/results/        one csv per table, plus the png figures
-shared_loci/         public GWAS analysis
-  shared_loci.py       shared genome-wide significant loci (see shared_loci/README.md)
-  ldsc_rg.py           genetic correlation by LD score regression
-  plot_genetics.py     the effect-direction and genetic-correlation figures
-  results/             the saved tables and figures
+shared_loci/results/ the genetic tables and figures
 ```
 
 ## Data
@@ -75,7 +68,7 @@ Genetics:
 - All diagnoses and behaviours are parent reports from cross-sectional surveys, so the results show association only.
 - The bootstrap resamples within the two sampling strata, not the full state-by-stratum design, so the intervals may be slightly narrow.
 - The asthma negative control is also raised (odds ratios 1.5 to 2.7), so part of every phenotype odds ratio reflects general reporting.
-- `ldsc_rg.py` is a compact re-implementation of cross-trait LD score regression, not the official `ldsc` package. Its estimate (0.44) agrees with the published 0.36 from an earlier ADHD GWAS. The two GWAS share iPSYCH participants, which the cross-trait intercept absorbs.
+- The LD score regression in Part 2 is a compact re-implementation of cross-trait LD score regression, not the official `ldsc` package. Its estimate (0.44) agrees with the published 0.36 from an earlier ADHD GWAS. The two GWAS share iPSYCH participants, which the cross-trait intercept absorbs.
 
 ## Sources
 
