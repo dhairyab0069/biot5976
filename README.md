@@ -2,7 +2,7 @@
 
 Dhairya Bhatia, Fall 2026. Supervisor: Prof. Sudhakaran Prabakaran.
 
-This repository is the research compendium for the directed study. It holds the two notebooks behind the final report, the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
+This repository is the research compendium for the directed study. It holds the two notebooks behind the final report (each holds all of its own code), the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
 
 ## Rerun everything
 
@@ -21,11 +21,6 @@ Or open the notebooks in Jupyter and run them from top to bottom. They are saved
 notebooks/
   01_survey_comorbidity.ipynb  Part 1, RQ1: do autism and ADHD overlap, and by how much? (NSCH survey records)
   02_genetic_overlap.ipynb     Part 2, RQ2: are there genetic indicators of the overlap? (public GWAS)
-src/                           helper modules imported by Part 1
-  cleaning.py                    load the survey files, recode autism and ADHD, build the four groups
-  processing.py                  weighted means, weighted odds ratio, stratified bootstrap
-  experiments.py                 the analyses
-  plots.py                       the figures
 data/                          downloaded inputs, not kept in git (nsch/, gwas/)
 results/
   survey/                      Part 1 tables (csv) and figures (png)
