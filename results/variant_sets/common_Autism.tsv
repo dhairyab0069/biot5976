@@ -1,0 +1,11 @@
+disorder	chrom	pos_grch38	rsid	risk_allele	p	or_or_beta	mapped_gene	study	pubmed	threshold
+Autism	3	41996950	rs554999570	C	1e-12	2.729	GEMIN2P2 - TRAK1	Verma A 2024	39024449	genome-wide (p < 5e-8)
+Autism	5	25967594	rs4307059	T	2e-10	1.19	MSNP1 - RNU4-43P	Wang K 2009	19404256	genome-wide (p < 5e-8)
+Autism	20	21267478	rs910805		2e-09		ZNF877P - XRN2	Wu Y 2020	32606422	genome-wide (p < 5e-8)
+Autism	6	29397646	rs2073149	A	9e-09	0.2367	OR12D2, OR5V1	Almandil NB 2022	35215271	genome-wide (p < 5e-8)
+Autism	8	10719265	rs10099100		1e-08		RP1L1 - SOX7	Wu Y 2020	32606422	genome-wide (p < 5e-8)
+Autism	17	58264372	rs8178395	T	2e-08	1.297	LPO	LaBianca S 2023	38036780	genome-wide (p < 5e-8)
+Autism	1	114405659	rs6537825	A	3e-08	1.4	TRIM33	Xia K 2013	24189344	genome-wide (p < 5e-8)
+Autism	20	14855598	rs71190156		3e-08		MACROD2	Wu Y 2020	32606422	genome-wide (p < 5e-8)
+Autism	7	105103772	rs111931861	G	3e-08	1.242236	KMT2E	Grove J 2019	30804558	genome-wide (p < 5e-8)
+Autism	2	38528650	rs117370501		4e-08		LINC02613	Liu TY 2025	40465716	genome-wide (p < 5e-8)
