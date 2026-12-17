@@ -24,7 +24,7 @@ src/
   02_genetic_overlap.ipynb     Part 2, RQ2: are there genetic indicators of the overlap? (public GWAS)
 data/                          downloaded inputs, not kept in git (nsch/, gwas/)
 results/
-  survey/                      Part 1 tables (csv) and figures (png)
+  survey/                      Part 1 tables (csv) and figures (png); data_checks.csv lists the data checks, all True
   genetics/                    Part 2 tables (tsv) and figures (png), with a README on the method
   variant_sets/                per-condition variant and gene sets from the planning stage, with a README
 scripts/

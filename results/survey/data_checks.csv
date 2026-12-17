@@ -1,0 +1,13 @@
+,2022,2023,2024
+children in the file match the codebook,True,True,True
+one record per household,True,True,True
+"autism and ADHD answers are 1, 2 or blank",True,True,True
+'has it now: yes' only after 'ever told: yes',True,True,True
+every weight is present and positive,True,True,True
+every child has a sampling stratum,True,True,True
+ages are 0 to 17,True,True,True
+sex is 1 or 2,True,True,True
+"adult education is 1, 2 or 3",True,True,True
+kept + dropped = children in the file,True,True,True
+the four groups add up to the children kept,True,True,True
+nobody has a current diagnosis without a lifetime one,True,True,True
