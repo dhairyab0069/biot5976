@@ -6,15 +6,13 @@ This repository is the research compendium for the directed study. It holds the 
 
 ## Get the package and rerun everything
 
-Download the code as a zip (no git needed) and run one command:
+Clone the repository and run one command:
 
 ```bash
-curl -L -o biot5976.zip https://github.com/dhairyab0069/biot5976/archive/refs/heads/main.zip
-unzip biot5976.zip && cd biot5976-main
+git clone https://github.com/dhairyab0069/biot5976.git
+cd biot5976
 bash scripts/reproduce.sh
 ```
-
-Or clone it: `git clone https://github.com/dhairyab0069/biot5976.git && cd biot5976 && bash scripts/reproduce.sh`. You can also click **Code → Download ZIP** on the GitHub page.
 
 Requirements: Python 3.14, `curl`, `unzip` and about 1 GB of free disk. `reproduce.sh` makes a virtual environment in `.venv/`, installs the pinned packages, downloads the public data (about 600 MB, from the sources listed under [Data](#data)), executes both notebooks (about 30 minutes) and finally checks the headline numbers against the report. The last line should read `All numbers match the report.` Run it again after an interruption: files already downloaded are skipped.
 
