@@ -55,30 +55,22 @@ Both GWAS are also listed on the Psychiatric Genomics Consortium download page, 
 
 ## Main results
 
-Survey (NSCH 2024, 50,804 children after dropping 571 with a missing autism or ADHD answer):
+**1. Autism and ADHD overlap strongly** (US children, 2024 survey).
 
-| Result | Value | File |
-|---|---|---|
-| Four groups | Neither 42,995, ADHD only 5,459, Autism only 1,120, Both 1,230 | `groups.csv` |
-| Weighted prevalence | autism 4.26%, ADHD 10.78%, both 2.02% | `prevalence.csv` |
-| Co-occurrence vs chance (observed / expected) | 4.41 (95% interval 4.02 to 4.77) | `comorbidity_measures.csv` |
-| Weighted odds ratio for ADHD given autism | 8.98 (95% interval 7.43 to 10.80) | `comorbidity_measures.csv` |
-| Odds ratio in random samples of 500 children | median 9.1, clear in 99% of samples | `comorbidity_subsamples.csv` |
-| Check against CDC (2022, ages 3 to 17) | ADHD ever 11.4% and current 10.5%, both equal to the published figures | `cdc_check.csv` |
-| Behaviour PCA (35,873 children aged 6 to 17) | PC1 43.7%, PC2 14.9%; autism only and ADHD only 0.22 apart on PC1 | `pca_*.csv` |
-| Phenotype lookup table | autism only: developmental delay 67%, speech disorder 65%; ADHD only: 18% and 16% | `phenotype_table.csv` |
-| Matched design, autism only vs ADHD only | PC1 difference 0.19 (-0.07 to 0.50) | `matched_design.csv` |
-| Model A, adjusted odds ratio | 9.00 (7.32 to 11.32) | `model_a_adjusted.csv` |
-| Model B, ADHD and autism severity | 0.90 (0.65 to 1.37) | `model_b_severity.csv` |
-| Replication | 2022: 7.38, 2023: 10.17; boys 7.55, girls 10.47 | `replication_by_year.csv`, `odds_ratio_by_sex.csv` |
+- About 4 in 100 children have autism, 11 in 100 have ADHD and 2 in 100 have both.
+- Having both is about 4 times as common as it would be by chance.
+- A child with autism has about 9 times the odds of also having ADHD.
+- This stays about the same after taking age, sex and parent education into account, in 2022 and 2023, and in boys and girls.
 
-Genetics:
+**2. They partly share genetic risk** (public GWAS data).
 
-| Result | Value | File |
-|---|---|---|
-| ADHD loci also significant in autism | 3 of 26, all in the same direction | `adhd_loci_in_autism.tsv` |
-| ADHD top loci pointing the same way in autism | 86% of 545 (82% to 88%) | `adhd_top_loci_direction.tsv` |
-| Genetic correlation (LD score regression) | rg = 0.44 (0.34 to 0.53), cross-trait intercept 0.27 | `ldsc_rg.tsv` |
+- 3 of the 26 genetic risk regions for ADHD also show up in autism.
+- 86% of ADHD's strongest genetic signals push autism risk the same way (50% would mean unrelated).
+- The genetic correlation is 0.44, where 0 means unrelated and 1 means identical.
+
+**In short:** autism and ADHD are two related conditions with a partly shared genetic background, not one condition seen twice.
+
+The exact numbers and 95% intervals are in the report and in `results/survey/` and `results/genetics/`.
 
 ## What did not work, or needs a caveat
 
