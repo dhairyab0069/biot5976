@@ -4,13 +4,28 @@ Dhairya Bhatia, Fall 2026. Supervisor: Prof. Sudhakaran Prabakaran.
 
 This repository is the research compendium for the directed study. It holds the two notebooks behind the final report (each holds all of its own code), the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
 
-## Rerun everything
+## Get the package and rerun everything
+
+Download the code as a zip (no git needed) and run one command:
+
+```bash
+curl -L -o biot5976.zip https://github.com/dhairyab0069/biot5976/archive/refs/heads/main.zip
+unzip biot5976.zip && cd biot5976-main
+bash scripts/reproduce.sh
+```
+
+Or clone it: `git clone https://github.com/dhairyab0069/biot5976.git && cd biot5976 && bash scripts/reproduce.sh`. You can also click **Code → Download ZIP** on the GitHub page.
+
+Requirements: Python 3.14, `curl`, `unzip` and about 1 GB of free disk. `reproduce.sh` makes a virtual environment in `.venv/`, installs the pinned packages, downloads the public data (about 600 MB, from the sources listed under [Data](#data)), executes both notebooks (about 30 minutes) and finally checks the headline numbers against the report. The last line should read `All numbers match the report.` Run it again after an interruption: files already downloaded are skipped.
+
+The same steps one at a time:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt      # tested with Python 3.14
-scripts/get_data.sh                  # downloads the public NSCH files, GWAS summary statistics and LD scores (about 600 MB)
-scripts/run_all.sh                   # about 30 minutes; executes both notebooks and writes every table and figure to results/
+pip install -r requirements.txt      # exact versions, tested with Python 3.14
+bash scripts/get_data.sh             # downloads the NSCH files, GWAS summary statistics and LD scores; files already downloaded are skipped
+bash scripts/run_all.sh              # executes both notebooks and writes every table and figure to results/
+python scripts/check_results.py      # compares the new tables with the numbers in the report
 ```
 
 Or open the notebooks in Jupyter and run them from top to bottom. They are saved with their outputs, so the results can be read on GitHub without running anything. Random seeds are fixed, so a rerun gives the same numbers. The raw files are public but their terms do not allow re-posting, so `scripts/get_data.sh` fetches them into `data/` instead of keeping them in git.
@@ -29,16 +44,28 @@ results/
 paper/                         final report, supplementary material and slides (Word/PowerPoint and PDF)
   latex/                       LaTeX source of the report and supplement, with figures
 scripts/
+  reproduce.sh                 everything in one command: environment, data, notebooks, check
   get_data.sh                  download the public data
   run_all.sh                   execute both notebooks
+  check_results.py             check a rerun against the numbers in the report
 ```
 
 ## Data
 
-- **NSCH 2024, 2023 and 2022 topical files** (US Census Bureau and HRSA). 51,375, 55,162 and 54,103 children. www2.census.gov/programs-surveys/nsch/datasets/
-- **ADHD GWAS:** Demontis et al. 2023, Nat Genet (38,691 cases, 186,843 controls). doi 10.6084/m9.figshare.22564390
-- **Autism GWAS:** Grove et al. 2019, Nat Genet (18,381 cases, 27,969 controls). doi 10.6084/m9.figshare.14671989
-- **LD scores:** 1000 Genomes European LD scores (`eur_w_ld_chr`) and the HapMap3 SNP list, mirrored on Zenodo (records 8182036 and 7773502).
+All inputs are public. `scripts/get_data.sh` downloads exactly the files below; the landing pages describe each dataset and its terms of use.
+
+| Data | Used for | Landing page | File downloaded |
+|---|---|---|---|
+| NSCH 2024 topical file (US Census Bureau and HRSA), 51,375 children | Part 1, main analysis | https://www.census.gov/programs-surveys/nsch/data/datasets/nsch2024.html | https://www2.census.gov/programs-surveys/nsch/datasets/2024/nsch_2024_topical_Stata.zip |
+| NSCH 2023 topical file, 55,162 children | Part 1, replication | https://www.census.gov/programs-surveys/nsch/data/datasets/nsch2023.html | https://www2.census.gov/programs-surveys/nsch/datasets/2023/nsch_2023e_topical_Stata.zip |
+| NSCH 2022 topical file, 54,103 children | Part 1, replication and CDC check | https://www.census.gov/programs-surveys/nsch/data/datasets/nsch2022.html | https://www2.census.gov/programs-surveys/nsch/datasets/2022/nsch_2022_topical_Stata.zip |
+| NSCH variable lists and frequencies (codebooks) | checking every variable | https://www2.census.gov/programs-surveys/nsch/technical-documentation/codebook/ | not downloaded; read online |
+| ADHD GWAS: Demontis et al. 2023, Nat Genet ([paper](https://doi.org/10.1038/s41588-022-01285-8)); 38,691 cases, 186,843 controls | Part 2 | https://doi.org/10.6084/m9.figshare.22564390 | https://ndownloader.figshare.com/files/40036684 (`ADHD2022_iPSYCH_deCODE_PGC.meta.gz`) |
+| Autism GWAS: Grove et al. 2019, Nat Genet ([paper](https://doi.org/10.1038/s41588-019-0344-8)); 18,381 cases, 27,969 controls | Part 2 | https://doi.org/10.6084/m9.figshare.14671989 | https://ndownloader.figshare.com/files/28169292 (`iPSYCH-PGC_ASD_Nov2017.gz`) |
+| European LD scores from 1000 Genomes (`eur_w_ld_chr`) | LD score regression | https://doi.org/10.5281/zenodo.8182036 | https://zenodo.org/api/records/8182036/files/eur_w_ld_chr.tar.gz/content |
+| HapMap3 SNP list (`w_hm3.snplist`) | LD score regression | https://doi.org/10.5281/zenodo.7773502 | https://zenodo.org/api/records/7773502/files/w_hm3.snplist.gz/content |
+
+Both GWAS are also listed on the Psychiatric Genomics Consortium download page, https://pgc.unc.edu/for-researchers/download-results/. The files are saved under `data/nsch/` and `data/gwas/`, which are not kept in git because the terms do not allow re-posting.
 
 ## Main results
 

@@ -6,3 +6,6 @@ __pycache__/
 *.csv.gz
 data/
 .ipynb_checkpoints/
+.venv/
+.~lock.*#
+*.part
