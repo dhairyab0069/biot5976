@@ -4,9 +4,7 @@ Dhairya Bhatia, Fall 2026. Supervisor: Prof. Sudhakaran Prabakaran.
 
 This repository is the research compendium for the directed study. It holds the two notebooks behind the final report (each holds all of its own code), the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
 
-## Get the package and rerun everything
-
-Clone the repository and run one command:
+## Rerun everything
 
 ```bash
 git clone https://github.com/dhairyab0069/biot5976.git
@@ -14,19 +12,9 @@ cd biot5976
 bash scripts/reproduce.sh
 ```
 
-Requirements: Python 3.14, `curl`, `unzip` and about 1 GB of free disk. `reproduce.sh` makes a virtual environment in `.venv/`, installs the pinned packages, downloads the public data (about 600 MB, from the sources listed under [Data](#data)), executes both notebooks (about 30 minutes) and finally checks the headline numbers against the report. The last line should read `All numbers match the report.` Run it again after an interruption: files already downloaded are skipped.
+This installs the packages, downloads the public data (listed under [Data](#data)), runs both notebooks and checks the numbers against the report. It takes about 30 minutes and needs Python 3.14 and about 1 GB of free disk. The last line should read `All numbers match the report.`
 
-The same steps one at a time:
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt      # exact versions, tested with Python 3.14
-bash scripts/get_data.sh             # downloads the NSCH files, GWAS summary statistics and LD scores; files already downloaded are skipped
-bash scripts/run_all.sh              # executes both notebooks and writes every table and figure to results/
-python scripts/check_results.py      # compares the new tables with the numbers in the report
-```
-
-Or open the notebooks in Jupyter and run them from top to bottom. They are saved with their outputs, so the results can be read on GitHub without running anything. Random seeds are fixed, so a rerun gives the same numbers. The raw files are public but their terms do not allow re-posting, so `scripts/get_data.sh` fetches them into `data/` instead of keeping them in git.
+The notebooks are saved with their outputs, so the results can also be read on GitHub without running anything.
 
 ## What is in the folder
 
