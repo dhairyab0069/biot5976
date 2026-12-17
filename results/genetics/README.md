@@ -3,7 +3,7 @@
 Dhairya Bhatia, BIOT 5976 directed study
 
 ## What this is
-Part 2 of the study (`notebooks/02_genetic_overlap.ipynb`): which genome positions (loci) carry risk signal in both ADHD and autism, and how much genetic risk the two share, using only public GWAS summary statistics.
+Part 2 of the study (`src/02_genetic_overlap.ipynb`): which genome positions (loci) carry risk signal in both ADHD and autism, and how much genetic risk the two share, using only public GWAS summary statistics.
 
 ## Data sources (public, hg19)
 - ADHD: Demontis et al. 2023, Nat Genet (iPSYCH + deCODE + PGC; 38,691 cases, 186,843 controls). https://doi.org/10.6084/m9.figshare.22564390

@@ -2,7 +2,7 @@
 
 Dhairya Bhatia, Fall 2026. Supervisor: Prof. Sudhakaran Prabakaran.
 
-This repository is the research compendium for the directed study. It holds the two notebooks behind the final report (each holds all of its own code), the saved result tables and figures, and the steps to rerun them from the public data. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
+This repository is the research compendium for the directed study. It holds the code: two notebooks in `src/` (each holds all of its own analysis), the result tables and figures they produce, and the scripts to rerun them from the public data. The report itself is not in the repository. The study looks at how autism and ADHD overlap in a national US child survey (NSCH 2022 to 2024) and in public GWAS data.
 
 ## Rerun everything
 
@@ -19,7 +19,7 @@ The notebooks are saved with their outputs, so the results can also be read on G
 ## What is in the folder
 
 ```
-notebooks/
+src/
   01_survey_comorbidity.ipynb  Part 1, RQ1: do autism and ADHD overlap, and by how much? (NSCH survey records)
   02_genetic_overlap.ipynb     Part 2, RQ2: are there genetic indicators of the overlap? (public GWAS)
 data/                          downloaded inputs, not kept in git (nsch/, gwas/)
@@ -27,8 +27,6 @@ results/
   survey/                      Part 1 tables (csv) and figures (png)
   genetics/                    Part 2 tables (tsv) and figures (png), with a README on the method
   variant_sets/                per-condition variant and gene sets from the planning stage, with a README
-paper/                         final report, supplementary material and slides (Word/PowerPoint and PDF)
-  latex/                       LaTeX source of the report and supplement, with figures
 scripts/
   reproduce.sh                 everything in one command: environment, data, notebooks, check
   get_data.sh                  download the public data
@@ -70,7 +68,7 @@ Both GWAS are also listed on the Psychiatric Genomics Consortium download page, 
 
 **In short:** autism and ADHD are two related conditions with a partly shared genetic background, not one condition seen twice.
 
-The exact numbers and 95% intervals are in the report and in `results/survey/` and `results/genetics/`.
+The exact numbers and 95% intervals are in `results/survey/` and `results/genetics/`.
 
 ## What did not work, or needs a caveat
 
@@ -81,4 +79,4 @@ The exact numbers and 95% intervals are in the report and in `results/survey/` a
 
 ## Sources
 
-The papers are listed in the final report and in each folder's README.
+The data sources are listed under [Data](#data); the papers behind each method are cited in the notebooks and in each results folder's README.
