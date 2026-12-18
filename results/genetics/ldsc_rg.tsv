@@ -2,7 +2,7 @@
 h2 ADHD (observed scale)	0.0915	0.0046	
 h2 autism (observed scale)	0.1939	0.0167	
 genetic covariance	0.0582	0.0067	
-genetic correlation rg	0.4371	0.0488	3.302270411539031e-19
+genetic correlation rg	0.4371	0.0488	3.3022704114312794e-19
 intercept ADHD	1.0412	0.011	
 intercept autism	1.0086	0.0098	
 cross-trait intercept	0.2673	0.008	

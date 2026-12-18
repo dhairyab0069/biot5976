@@ -2,7 +2,7 @@
 """Checks that a rerun reproduced the numbers in the final report.
 
 Reads the tables in results/ and compares each headline number with the value printed in the report.
-Run it after scripts/run_all.sh (scripts/reproduce.sh does this for you). It needs only pandas.
+Run it after running both notebooks. It needs only pandas.
 Exit code 0 means every number matched; 1 means at least one did not.
 """
 from pathlib import Path
@@ -74,7 +74,7 @@ def main():
         try:
             rows = rows()
         except FileNotFoundError as e:
-            print(f"  MISSING  {e.filename}: run scripts/run_all.sh first")
+            print(f"  MISSING  {e.filename}: run both notebooks first")
             failed += 1
             continue
         for what, got, want, tol in rows:

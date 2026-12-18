@@ -8,7 +8,7 @@ Part 2 of the study (`src/02_genetic_overlap.ipynb`): which genome positions (lo
 ## Data sources (public, hg19)
 - ADHD: Demontis et al. 2023, Nat Genet (iPSYCH + deCODE + PGC; 38,691 cases, 186,843 controls). https://doi.org/10.6084/m9.figshare.22564390
 - Autism: Grove et al. 2019, Nat Genet (iPSYCH + PGC; 18,381 cases, 27,969 controls; November 2017 release). https://doi.org/10.6084/m9.figshare.14671989
-- The raw files may not be re-posted, so they are not in this folder. `scripts/get_data.sh` downloads them into `data/gwas/`.
+- The raw files may not be re-posted, so they are not in this folder. Download them into `data/` as the main README says.
 
 ## Method
 1. Keep SNPs with imputation INFO above 0.8, present in both studies.
