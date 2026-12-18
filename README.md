@@ -6,15 +6,68 @@ This repository is the research compendium for the directed study. It holds the 
 
 ## Rerun everything
 
-```bash
+The notebooks are saved with their outputs, so the results can be read on GitHub without running anything. To rerun them (about 30 minutes, about 1 GB of free disk):
+
+**1. Get the code.**
+
+```
 git clone https://github.com/dhairyab0069/biot5976.git
 cd biot5976
-bash scripts/reproduce.sh
 ```
 
-This installs the packages, downloads the public data (listed under [Data](#data)), runs both notebooks and checks the numbers against the report. It takes about 30 minutes and needs Python 3.14 and about 1 GB of free disk. The last line should read `All numbers match the report.`
+**2. Make a virtual environment and install the packages** (tested with Python 3.14).
 
-The notebooks are saved with their outputs, so the results can also be read on GitHub without running anything.
+```
+python3 -m venv .venv
+source .venv/bin/activate        # on Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**3. Download the data and put each file where it goes.** The data may not be re-posted, so it is not in the repository. Create the folders `data/nsch/2022`, `data/nsch/2023` and `data/gwas`, then:
+
+| Data | Download | Put it here |
+|---|---|---|
+| NSCH 2024 survey | [nsch_2024_topical_Stata.zip](https://www2.census.gov/programs-surveys/nsch/datasets/2024/nsch_2024_topical_Stata.zip) | unzip into `data/nsch/`, giving `data/nsch/nsch_2024e_topical.dta` |
+| NSCH 2023 survey | [nsch_2023e_topical_Stata.zip](https://www2.census.gov/programs-surveys/nsch/datasets/2023/nsch_2023e_topical_Stata.zip) | unzip into `data/nsch/2023/`, giving `data/nsch/2023/nsch_2023e_topical.dta` |
+| NSCH 2022 survey | [nsch_2022_topical_Stata.zip](https://www2.census.gov/programs-surveys/nsch/datasets/2022/nsch_2022_topical_Stata.zip) | unzip into `data/nsch/2022/`, giving `data/nsch/2022/nsch_2022e_topical.dta` |
+| ADHD GWAS (Demontis 2023) | [ADHD2022_iPSYCH_deCODE_PGC.meta.gz](https://ndownloader.figshare.com/files/40036684) | save as `data/gwas/adhd2022.meta.gz` |
+| Autism GWAS (Grove 2019) | [iPSYCH-PGC_ASD_Nov2017.gz](https://ndownloader.figshare.com/files/28169292) | save as `data/gwas/asd2019.gz` |
+| European LD scores | [eur_w_ld_chr.tar.gz](https://zenodo.org/api/records/8182036/files/eur_w_ld_chr.tar.gz/content) | extract into `data/gwas/`, giving the folder `data/gwas/eur_w_ld_chr/` |
+| HapMap3 SNP list | [w_hm3.snplist.gz](https://zenodo.org/api/records/7773502/files/w_hm3.snplist.gz/content) | save as `data/gwas/w_hm3.snplist.gz` (do not unzip) |
+
+The two GWAS files must be renamed as shown; the notebooks look for those names. The finished `data/` folder looks like this:
+
+```
+data/
+  nsch/
+    nsch_2024e_topical.dta
+    2023/nsch_2023e_topical.dta
+    2022/nsch_2022e_topical.dta
+  gwas/
+    adhd2022.meta.gz
+    asd2019.gz
+    eur_w_ld_chr/        (1.l2.ldscore.gz to 22.l2.ldscore.gz and other files)
+    w_hm3.snplist.gz
+```
+
+**4. Run the two notebooks in order, in VS Code.**
+
+1. Install [VS Code](https://code.visualstudio.com/) with the **Python** and **Jupyter** extensions (Extensions panel, search for each, Install).
+2. **File > Open Folder** and choose the `biot5976` folder.
+3. Open `src/01_survey_comorbidity.ipynb`.
+4. Click **Select Kernel** at the top right, then **Python Environments**, then `.venv`. If `.venv` is not listed, reload VS Code (Command Palette, "Developer: Reload Window").
+5. Click **Run All** in the toolbar at the top of the notebook and wait until every cell has a number and a green tick.
+6. Open `src/02_genetic_overlap.ipynb` and do the same: pick `.venv` as the kernel, then **Run All**.
+
+Each notebook writes its tables and figures to `results/`. Jupyter in the browser works too: run `pip install notebook`, then `jupyter notebook`, open each notebook and use **Run > Run All Cells**.
+
+**5. Check the numbers.**
+
+```
+python scripts/check_results.py
+```
+
+The last line should read `All numbers match the report.`
 
 ## What is in the folder
 
@@ -36,7 +89,7 @@ scripts/
 
 ## Data
 
-All inputs are public. `scripts/get_data.sh` downloads exactly the files below; the landing pages describe each dataset and its terms of use.
+All inputs are public. The download links and where to put each file are in step 3 above; the landing pages below describe each dataset and its terms of use.
 
 | Data | Used for | Landing page | File downloaded |
 |---|---|---|---|
